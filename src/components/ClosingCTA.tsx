@@ -40,22 +40,14 @@ export function ClosingCTA() {
       ref={sectionRef}
       className="relative w-full py-28 md:py-40 bg-transparent text-text flex flex-col justify-center"
     >
-      {/* Centered Closing Headline & Primary CTA */}
-      <div className="relative z-10 w-full max-w-stage mx-auto px-gutter-xl md:px-gutter-2xl flex flex-col items-center text-center gap-10 py-10">
+      {/* Centered Closing Headline */}
+      <div className="relative z-10 w-full max-w-stage mx-auto px-gutter-xl md:px-gutter-2xl flex flex-col items-center text-center py-10">
         <h2
           data-closing-reveal
           className="font-display font-bold text-text-primary text-display-cta"
         >
           Go Autonomous!
         </h2>
-
-        <button
-          data-closing-reveal
-          type="button"
-          className="cta-glow px-8 py-4 rounded-[2px] bg-accent-cyan text-on-accent-cyan font-mono text-[13px] font-medium uppercase tracking-[0.16em] transition-all duration-150"
-        >
-          Get early access
-        </button>
       </div>
 
       {/* Bottom spacer for vertical balance above Footer */}

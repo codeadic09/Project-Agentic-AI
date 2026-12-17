@@ -10,7 +10,9 @@ export function Footer() {
           className="flex items-center gap-8 font-mono text-[12px] uppercase tracking-[0.16em]"
         >
           <a
-            href="#github"
+            href="https://github.com/codeadic09"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-text-secondary hover:text-accent-cyan transition-colors"
           >
             GitHub
