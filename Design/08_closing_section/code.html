@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build with agents.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070D;
+      color: #EDF2FA;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+    .closing-glow {
+      background: radial-gradient(circle at 50% 48%, rgba(79, 227, 255, 0.12) 0%, rgba(124, 108, 255, 0.08) 34%, rgba(5, 7, 13, 0) 68%);
+    }
+    .cta-glow {
+      box-shadow: 0 0 32px rgba(79, 227, 255, 0.38);
+    }
+    .cta-glow:hover {
+      box-shadow: 0 0 44px rgba(79, 227, 255, 0.56);
+    }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#EDF2FA] antialiased">
+  <section class="relative w-full min-h-[884px] bg-[#05070D] flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="closing-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Top spacer for vertical balance -->
+    <div class="h-16" aria-hidden="true"></div>
+
+    <!-- Centered Closing Headline & Glowing Cyan CTA -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16 my-auto flex flex-col items-center text-center gap-10">
+      <h1 class="font-display font-bold text-white tracking-[-0.035em] leading-[1.02] text-[clamp(3rem,7.2vw,6.25rem)]">
+        Build with agents.
+      </h1>
+
+      <button type="button" class="cta-glow px-8 py-4 rounded-sm bg-[#4FE3FF] text-[#03262E] font-mono-label text-[13px] font-medium uppercase tracking-[0.16em] transition-all duration-150">
+        Get early access
+      </button>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 w-full border-t border-white/10">
+      <div class="w-full max-w-[1320px] mx-auto px-8 md:px-16 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-mono-label text-[12px] text-[#8995AD] m-0">
+          Built with ML. Powered by curiosity.
+        </p>
+        <nav aria-label="Footer links" class="flex items-center gap-8 font-mono-label text-[12px] uppercase tracking-[0.16em]">
+          <a href="#github" class="text-[#A5B0C4] hover:text-[#4FE3FF] transition-colors">GitHub</a>
+          <a href="#paper" class="text-[#A5B0C4] hover:text-[#4FE3FF] transition-colors">Paper</a>
+          <a href="#contact" class="text-[#A5B0C4] hover:text-[#4FE3FF] transition-colors">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
+
+
+</body></html>

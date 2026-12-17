@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00 / BEFORE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono-label {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .dot-grid-fade {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 1) 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 1) 100%);
+    }
+    @keyframes scroll-line {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+    .scroll-indicator-bar {
+      animation: scroll-line 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-indicator-bar { animation: none; opacity: 0.7; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased">
+  <section class="relative w-full min-h-[884px] bg-black flex items-center overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Faint dot grid fading in at the bottom -->
+    <div class="dot-grid-fade absolute inset-x-0 bottom-0 h-[44%] pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Centered-left content -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16">
+      <div class="flex flex-col items-start gap-4">
+        <span class="font-mono-label text-[12px] leading-none tracking-[0.22em] uppercase text-zinc-400">
+          00 / BEFORE
+        </span>
+        <h1 class="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(1.75rem,3.9vw,3.5rem)] md:whitespace-nowrap">
+          Software used to wait for instructions.
+        </h1>
+      </div>
+    </div>
+
+    <!-- Thin animated scroll hint at bottom center -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 pointer-events-none" aria-hidden="true">
+      <div class="w-px h-10 bg-white/20 overflow-hidden relative">
+        <div class="scroll-indicator-bar w-full h-1/2 bg-white"></div>
+      </div>
+    </div>
+  </section>
+
+
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero — Cinematic Title Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070D;
+      color: #F3F6FC;
+      overflow: hidden;
+    }
+
+    /* Single soft off-axis key light source */
+    .key-light {
+      background:
+        radial-gradient(circle at 72% 28%, rgba(205, 232, 255, 0.22) 0%, rgba(79, 227, 255, 0.11) 14%, rgba(79, 227, 255, 0.035) 34%, rgba(5, 7, 13, 0) 62%);
+    }
+
+    /* Wide atmospheric haze diffusing across the dark scene */
+    .atmospheric-haze {
+      background:
+        radial-gradient(ellipse 85% 58% at 64% 38%, rgba(124, 165, 204, 0.09) 0%, rgba(79, 227, 255, 0.03) 42%, rgba(5, 7, 13, 0) 78%),
+        linear-gradient(125deg, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.3) 56%, rgba(5, 7, 13, 0.88) 100%);
+    }
+
+    /* Deep edge vignette */
+    .cinematic-vignette {
+      background: radial-gradient(ellipse 82% 76% at 54% 48%, rgba(5, 7, 13, 0) 38%, rgba(3, 4, 8, 0.86) 100%);
+    }
+
+    /* Fine 35mm film grain */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#F3F6FC] antialiased selection:bg-[#4FE3FF]/20 selection:text-[#4FE3FF]">
+
+  <!-- Full-bleed dark cinematic title card -->
+  <section class="relative flex h-[884px] w-full flex-col justify-between overflow-hidden bg-[#05070D]" data-stitch-vh="h-[884px]===h-screen">
+
+    <!-- Top thin black letterbox bar -->
+    <div class="relative z-30 h-10 w-full shrink-0 bg-black border-b border-white/[0.04] sm:h-11" aria-hidden="true"></div>
+
+    <!-- Main 2.39:1-style cinema frame -->
+    <div class="relative flex-1 w-full overflow-hidden">
+      <!-- Single soft light source & atmospheric haze layers -->
+      <div class="pointer-events-none absolute inset-0 atmospheric-haze" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 key-light" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 cinematic-vignette" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 film-grain" aria-hidden="true"></div>
+
+      <!-- Safe frame content -->
+      <div class="relative z-20 flex h-full w-full flex-col justify-between px-8 py-8 sm:px-14 sm:py-11 lg:px-20 lg:py-12">
+
+        <!-- Top-left: Minimal logo mark -->
+        <div class="flex items-center">
+          <div class="flex items-center gap-3" aria-label="Agentic World mark">
+            <svg class="h-7 w-7 text-[#F3F6FC]/90" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"></rect>
+              <path d="M9 19L14 9L19 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="14" cy="16.5" r="1.75" fill="#4FE3FF"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bottom row: Very large headline low-left + small timecode bottom-right -->
+        <div class="flex flex-col justify-end gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h1 class="font-display max-w-[940px] text-[clamp(2.5rem,5.4vw,4.9rem)] font-semibold leading-[1.01] tracking-[-0.035em] text-[#F3F6FC] drop-shadow-[0_8px_32px_rgba(0,0,0,0.65)]">
+            When vision models stop predicting and start reasoning.
+          </h1>
+
+          <div class="shrink-0 self-end pb-1.5">
+            <span class="font-mono text-[11px] tracking-[0.22em] text-white/45 tabular-nums">
+              00:00:14:08
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom thin black letterbox bar -->
+    <div class="relative z-30 h-10 w-full shrink-0 bg-black border-t border-white/[0.04] sm:h-11" aria-hidden="true"></div>
+
+  </section>
+
+
+
+</body></html>

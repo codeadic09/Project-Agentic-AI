@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intro to the Agentic World — ML Research Monograph</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#05070D',
+        'surface-deep': '#0B0E17',
+        'surface-card': '#111522',
+        'surface-elevated': '#171C2E',
+        'accent-cyan': '#4FE3FF',
+        'on-accent-cyan': '#03262E',
+        'accent-violet': '#7C6CFF',
+        'on-accent-violet': '#140D3B',
+        'text-primary': '#EDF2FA',
+        'text-secondary': '#A5B0C4',
+        'text-muted': '#8995AD',
+        'hairline': '#232A3E',
+        'hairline-bright': '#343E59',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-y': '120px',
+        'section-y-mobile': '64px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['68px', { lineHeight: '74px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'fade-slow': '700ms',
+        'state-fast': '180ms',
+      },
+      transitionDelay: {
+        'fade-slow': '0ms',
+        'state-fast': '0ms',
+      },
+      transitionTimingFunction: {
+        'fade-slow': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'state-fast': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    /* Subtle blue-violet depth & glowing light leaks */
+    .light-leak-top {
+      background: radial-gradient(ellipse 65% 45% at 72% 12%, rgba(124, 108, 255, 0.14) 0%, rgba(79, 227, 255, 0.05) 38%, rgba(5, 7, 13, 0) 75%);
+    }
+    .light-leak-mid {
+      background: radial-gradient(circle at 20% 50%, rgba(79, 227, 255, 0.08) 0%, rgba(124, 108, 255, 0.06) 40%, rgba(5, 7, 13, 0) 72%);
+    }
+
+    /* Faint cinematic vignette */
+    .vignette-overlay {
+      background: radial-gradient(circle at 50% 50%, rgba(5, 7, 13, 0) 55%, rgba(5, 7, 13, 0.72) 100%);
+    }
+
+    /* Soft film grain texture */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    .slow-fade {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slow-fade { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-void-bg text-text-primary font-body antialiased overflow-x-hidden selection:bg-accent-cyan selection:text-on-accent-cyan">
+
+  <!-- Faint Vignette & Film Grain Layers -->
+  <div class="fixed inset-0 pointer-events-none z-40 vignette-overlay" aria-hidden="true"></div>
+  <div class="fixed inset-0 pointer-events-none z-40 film-grain" aria-hidden="true"></div>
+
+  <!-- Right-Edge Vertical Scroll Progress Indicator -->
+  <aside aria-label="Scroll progress" class="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col items-center gap-3">
+    <span id="right-scroll-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">00%</span>
+    <div class="w-1 h-32 rounded-full bg-hairline overflow-hidden relative">
+      <div id="right-scroll-fill" class="w-full h-0 bg-accent-cyan transition-transform duration-state-fast"></div>
+    </div>
+  </aside>
+
+  <!-- Minimal Top Header -->
+  <header class="relative z-30 border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-6 flex items-center justify-between gap-6">
+      <a href="#hero" class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-accent-cyan"></span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase text-text-primary">INTRO TO THE AGENTIC WORLD</span>
+      </a>
+      <nav aria-label="Sections" class="flex items-center gap-8">
+        <a href="#paradigm" class="font-mono text-mono-sm uppercase text-text-secondary hover:text-accent-cyan transition-colors duration-state-fast">
+          <span data-design-text-token="mono-sm">01 // SHIFT</span>
+        </a>
+        <a href="#architecture" class="font-mono text-mono-sm uppercase text-text-secondary hover:text-accent-cyan transition-colors duration-state-fast">
+          <span data-design-text-token="mono-sm">02 // ARCHITECTURE</span>
+        </a>
+        <a href="#specimen" class="font-mono text-mono-sm uppercase text-text-secondary hover:text-accent-cyan transition-colors duration-state-fast">
+          <span data-design-text-token="mono-sm">03 // TRACE</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01 — FULL-BLEED EDITORIAL HERO                              -->
+    <!-- =================================================================== -->
+    <section id="hero" class="relative min-h-[1024px] flex flex-col justify-between py-section-y overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="absolute inset-0 light-leak-top pointer-events-none" data-parallax="0.15" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-xl grid grid-cols-12 gap-8 items-end pt-12">
+        <div class="col-span-12 lg:col-span-9 flex flex-col gap-8">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-cyan">
+            ML RESEARCH NOTE // AUTONOMOUS VISUAL REASONING
+          </span>
+          <h1 data-design-text-token="display-xl" class="slow-fade font-display text-display-xl text-text-primary text-balance">
+            When vision models stop predicting and start reasoning.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary max-w-2xl text-pretty">
+            An introduction to agentic image analysis—moving from static single-pass classification to autonomous systems that inspect regions, invoke tools, and verify visual hypotheses.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-3 flex flex-col gap-3 border-l border-hairline pl-6">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-text-muted">FOCUS</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Agentic Image Analysis</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-text-muted pt-2">STATUS</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-cyan">ACTIVE RESEARCH</span>
+        </div>
+      </div>
+
+      <!-- Small "scroll" hint -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-xl flex items-center gap-3 pt-16">
+        <span class="w-px h-6 bg-accent-cyan"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm lowercase text-text-muted">scroll</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02 — PASSIVE VISION VS AGENTIC VISION                       -->
+    <!-- =================================================================== -->
+    <section id="paradigm" class="relative border-t border-hairline py-section-y overflow-hidden">
+      <div class="absolute inset-0 light-leak-mid pointer-events-none" data-parallax="0.1" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-8 items-start">
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-violet">
+            01 // THE PARADIGM SHIFT
+          </span>
+          <h2 data-design-text-token="headline-lg" class="slow-fade font-headline text-headline-lg text-text-primary text-balance">
+            From one-shot pixels to closed-loop perception.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-prose text-pretty">
+            Conventional vision encoders compress an image once and emit a label. An agentic model treats an image as an environment to be explored iteratively.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Glassmorphic Card 1 -->
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-4 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-text-muted">LEGACY // STATIC</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Single-Pass Inference</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Fixed resolution input, no intermediate verification, and brittle confidence under occlusion or fine spatial detail.
+            </p>
+          </article>
+
+          <!-- Glassmorphic Card 2 -->
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-accent-cyan/40 flex flex-col gap-4 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-cyan">AGENTIC // ITERATIVE</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Active Visual Loop</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Proposes regions of interest, invokes segmentation or crop tools, evaluates intermediate evidence, and refines its conclusion.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03 — AGENTIC IMAGE ANALYSIS ARCHITECTURE                    -->
+    <!-- =================================================================== -->
+    <section id="architecture" class="relative border-t border-hairline py-section-y">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-12">
+        <div class="grid grid-cols-12 gap-8 items-end">
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-cyan">
+              02 // MODEL ARCHITECTURE
+            </span>
+            <h2 data-design-text-token="headline-lg" class="slow-fade font-headline text-headline-lg text-text-primary text-balance">
+              Four stages of autonomous image understanding.
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="col-span-12 lg:col-span-5 font-body text-body-md text-text-secondary">
+            Each stage operates as a verifiable step in the model&#39;s visual chain-of-thought.
+          </p>
+        </div>
+
+        <!-- 4 Glassmorphic Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-3 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-cyan tabular-nums">01 // ATTENTION</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Spatial Proposal</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Scans the global frame to isolate high-entropy regions requiring closer inspection.
+            </p>
+          </article>
+
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-3 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-violet tabular-nums">02 // REASONING</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Visual CoT</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Formulates explicit spatial hypotheses before committing to a semantic label.
+            </p>
+          </article>
+
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-3 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-cyan tabular-nums">03 // TOOLS</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Tool Invocation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Calls segmentation masks, depth estimators, and high-res crop operators on demand.
+            </p>
+          </article>
+
+          <article class="p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-3 h-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-violet tabular-nums">04 // VERIFY</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Self-Calibration</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Cross-checks extracted evidence against spatial constraints to bound uncertainty.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04 — VISUAL REASONING TRACE SPECIMEN                        -->
+    <!-- =================================================================== -->
+    <section id="specimen" class="relative border-t border-hairline py-section-y">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-8 items-center">
+        <!-- Left Specimen Image with Bounding Overlays -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-cyan">03 // VISUAL REASONING TRACE</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-specimen="lab" class="specimen-btn px-3 py-1 rounded-sm bg-surface-card border border-accent-cyan text-accent-cyan font-mono text-mono-sm uppercase">FRAME 01</button>
+              <button type="button" data-specimen="transit" class="specimen-btn px-3 py-1 rounded-sm bg-surface-deep border border-hairline text-text-secondary hover:border-accent-cyan font-mono text-mono-sm uppercase">FRAME 02</button>
+            </div>
+          </div>
+
+          <div class="relative aspect-video rounded-md overflow-hidden border border-hairline bg-surface-deep">
+            <img id="specimen-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDoovgmsKtoD9JLkhq3f9TIlLy6FSs1YBmnw1TNbw17ZwHIbB5sCZe7-54Wlz8iDO_ljHqSDw4osDj_oTL4ENQXstejFA_rT2QV-6t6ARpgg-s_PHxQQtLAaUEkkUrNy2du6ZvgrKUmhqn4jNUTj7fRK0ZV-10ndhAnDMFZ5yYptFNUzqtKRD4FItKchvQ5VhlVTvK0Tzdr84og9uUGdBl8OPdzAFr7yEjDhJXwqSm5EAyLRNTEQsoBa2kh" alt="Optical sensor laboratory specimen under agentic visual analysis" class="w-full h-full object-cover">
+            <div class="absolute left-[26%] top-[22%] w-[40%] h-[46%] border border-accent-cyan pointer-events-none">
+              <span class="absolute -top-6 left-0 px-2 py-0.5 bg-void-bg/90 border border-accent-cyan font-mono text-mono-sm text-accent-cyan tabular-nums">ROI_01 // 0.984</span>
+            </div>
+            <div class="absolute left-[68%] top-[36%] w-[21%] h-[36%] border border-accent-violet pointer-events-none">
+              <span class="absolute -top-6 left-0 px-2 py-0.5 bg-void-bg/90 border border-accent-violet font-mono text-mono-sm text-accent-violet tabular-nums">ROI_02 // 0.937</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Reasoning Trace Card (Glassmorphism) -->
+        <div class="col-span-12 lg:col-span-5 p-6 rounded-md bg-surface-card/70 backdrop-blur-md border border-hairline flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-hairline pb-3">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-text-primary">AGENT TRACE LOG</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-cyan tabular-nums">3 STEPS</span>
+          </div>
+
+          <div id="specimen-trace" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1 border-l border-accent-cyan pl-4">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-cyan">STEP 01 // DETECT</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                Global encoder flags articulated optical assembly at [0.26, 0.22, 0.66, 0.68].
+              </p>
+            </div>
+            <div class="flex flex-col gap-1 border-l border-accent-violet pl-4">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-violet">STEP 02 // INVOKE TOOL</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                Dispatched high-resolution crop + edge segmentation mask on ROI_01.
+              </p>
+            </div>
+            <div class="flex flex-col gap-1 border-l border-hairline-bright pl-4">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">STEP 03 // VERIFY</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                Laser calibration vectors aligned; hypothesis confirmed with 98.4% confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05 — CLOSING RESEARCH NOTE                                  -->
+    <!-- =================================================================== -->
+    <section class="relative border-t border-hairline py-section-y">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-8 items-center">
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-accent-cyan">04 // RESEARCH DIRECTION</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary text-balance">
+            Building visual intelligence that shows its work.
+          </h2>
+        </div>
+        <div class="col-span-12 lg:col-span-4 flex lg:justify-end">
+          <a href="#hero" class="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-accent-cyan text-on-accent-cyan font-mono text-mono-md uppercase hover:opacity-90 transition-opacity duration-state-fast">
+            <span data-design-text-token="mono-md">RETURN TO TOP</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-hairline py-8">
+    <div class="max-w-7xl mx-auto px-gutter-xl flex items-center justify-between">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted">INTRO TO THE AGENTIC WORLD</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">ML RESEARCH // 2026</span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="8d1c289af8c5a8de===../../images/vision_lab_sample.jpg|||92423072e07d5820===../../images/vision_autonomous_sample.jpg">
+    (function () {
+      const fill = document.getElementById('right-scroll-fill');
+      const pctLabel = document.getElementById('right-scroll-pct');
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+
+      function onScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+        if (fill) fill.style.height = pct + '%';
+        if (pctLabel) pctLabel.textContent = String(Math.round(pct)).padStart(2, '0') + '%';
+        parallaxEls.forEach(function (el) {
+          const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+          el.style.transform = 'translateY(' + (y * speed) + 'px)';
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const imgEl = document.getElementById('specimen-img');
+      const specimens = {
+        lab: 'https://lh3.googleusercontent.com/aida/ALJJyrDoovgmsKtoD9JLkhq3f9TIlLy6FSs1YBmnw1TNbw17ZwHIbB5sCZe7-54Wlz8iDO_ljHqSDw4osDj_oTL4ENQXstejFA_rT2QV-6t6ARpgg-s_PHxQQtLAaUEkkUrNy2du6ZvgrKUmhqn4jNUTj7fRK0ZV-10ndhAnDMFZ5yYptFNUzqtKRD4FItKchvQ5VhlVTvK0Tzdr84og9uUGdBl8OPdzAFr7yEjDhJXwqSm5EAyLRNTEQsoBa2kh',
+        transit: 'https://lh3.googleusercontent.com/aida/ALJJyrD5qe6UNYECKtr2dbY2xY6Oy994yJMd0Wlq9MHoohUjCLItcZSqlBZj3PTRUHvhncx9Nu_Q4PaesrSMWBQSYNR6L7t2bqaFojjXb_JgFmGXAY6D6_-5xi-Y1R9_qdczVoZAdBhWYYDlMGaAVOcrnL-l8KzoT0JbDxOnNwaWSA5L5a-C2rYuPdifQCAOC9DWKrdXsA3KKTjZRXHM-YYDH7dtxZEL-Wi3QV1TxntPpWXs0DO539NtWxo3qzgEJ_-mGsRU'
+      };
+      document.querySelectorAll('.specimen-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-specimen');
+          if (imgEl && specimens[key]) imgEl.src = specimens[key];
+          document.querySelectorAll('.specimen-btn').forEach(function (b) {
+            b.classList.remove('border-accent-cyan', 'text-accent-cyan', 'bg-surface-card');
+            b.classList.add('border-hairline', 'text-text-secondary', 'bg-surface-deep');
+          });
+          btn.classList.add('border-accent-cyan', 'text-accent-cyan', 'bg-surface-card');
+          btn.classList.remove('border-hairline', 'text-text-secondary', 'bg-surface-deep');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

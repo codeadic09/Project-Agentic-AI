@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From pixels to decisions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070D;
+      color: #EDF2FA;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+    .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+
+    @keyframes data-pulse {
+      0% { transform: translateX(-100%); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateX(350%); opacity: 0; }
+    }
+    .pulse-dot {
+      animation: data-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      box-shadow: 0 0 10px rgba(79, 227, 255, 0.95);
+    }
+    .pulse-delay-1 { animation-delay: 0s; }
+    .pulse-delay-2 { animation-delay: 0.45s; }
+    .pulse-delay-3 { animation-delay: 0.9s; }
+    .pulse-delay-4 { animation-delay: 1.35s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { animation: none; opacity: 0.85; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#EDF2FA] antialiased">
+  <section class="relative w-full min-h-[884px] bg-[#05070D] flex items-center py-12 px-8 md:px-16 overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[1320px] mx-auto flex flex-col gap-10">
+
+      <!-- Header -->
+      <div class="flex flex-col items-start gap-3">
+        <span class="font-mono-label text-[12px] leading-none tracking-[0.22em] uppercase text-[#4FE3FF]">
+          05 / PIPELINE
+        </span>
+        <h2 class="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(2rem,3.6vw,3.1rem)]">
+          From pixels to decisions
+        </h2>
+      </div>
+
+      <!-- Wide Horizontal 5-Stage Pipeline with Hairline Connectors & Glowing Data Pulses -->
+      <div class="w-full flex flex-col lg:flex-row items-stretch lg:items-center gap-3 lg:gap-0">
+        <!-- Stage 1 -->
+        <div class="flex-1 px-4 py-3.5 rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 flex flex-col gap-1">
+          <span class="font-mono-label text-[10px] tracking-[0.18em] text-[#4FE3FF] tabular-nums">01</span>
+          <span class="font-display font-medium text-[14px] text-white">Image Input</span>
+        </div>
+
+        <!-- Connector 1 -->
+        <div class="hidden lg:flex items-center w-10 shrink-0 relative h-px bg-white/15 overflow-hidden" aria-hidden="true">
+          <div class="pulse-dot pulse-delay-1 w-2.5 h-[2px] rounded-full bg-[#4FE3FF]"></div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="flex-1 px-4 py-3.5 rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 flex flex-col gap-1">
+          <span class="font-mono-label text-[10px] tracking-[0.18em] text-[#4FE3FF] tabular-nums">02</span>
+          <span class="font-display font-medium text-[14px] text-white">Feature Extraction</span>
+        </div>
+
+        <!-- Connector 2 -->
+        <div class="hidden lg:flex items-center w-10 shrink-0 relative h-px bg-white/15 overflow-hidden" aria-hidden="true">
+          <div class="pulse-dot pulse-delay-2 w-2.5 h-[2px] rounded-full bg-[#4FE3FF]"></div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="flex-1 px-4 py-3.5 rounded-md bg-white/[0.03] backdrop-blur-md border border-[#4FE3FF]/40 flex flex-col gap-1">
+          <span class="font-mono-label text-[10px] tracking-[0.18em] text-[#4FE3FF] tabular-nums">03</span>
+          <span class="font-display font-medium text-[14px] text-white">Agent Reasoning</span>
+        </div>
+
+        <!-- Connector 3 -->
+        <div class="hidden lg:flex items-center w-10 shrink-0 relative h-px bg-white/15 overflow-hidden" aria-hidden="true">
+          <div class="pulse-dot pulse-delay-3 w-2.5 h-[2px] rounded-full bg-[#4FE3FF]"></div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="flex-1 px-4 py-3.5 rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 flex flex-col gap-1">
+          <span class="font-mono-label text-[10px] tracking-[0.18em] text-[#7C6CFF] tabular-nums">04</span>
+          <span class="font-display font-medium text-[14px] text-white">Tool Calls</span>
+        </div>
+
+        <!-- Connector 4 -->
+        <div class="hidden lg:flex items-center w-10 shrink-0 relative h-px bg-white/15 overflow-hidden" aria-hidden="true">
+          <div class="pulse-dot pulse-delay-4 w-2.5 h-[2px] rounded-full bg-[#4FE3FF]"></div>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="flex-1 px-4 py-3.5 rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 flex flex-col gap-1">
+          <span class="font-mono-label text-[10px] tracking-[0.18em] text-[#4FE3FF] tabular-nums">05</span>
+          <span class="font-display font-medium text-[14px] text-white">Structured Output</span>
+        </div>
+      </div>
+
+      <!-- Bottom Split: Left Sample Image with Cyan Bounding Boxes + Right JSON Output Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Sample Image with Cyan Bounding Boxes -->
+        <div class="lg:col-span-7 min-w-0 w-full relative rounded-md overflow-hidden border border-white/10 bg-[#0B0E17] aspect-video">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoovgmsKtoD9JLkhq3f9TIlLy6FSs1YBmnw1TNbw17ZwHIbB5sCZe7-54Wlz8iDO_ljHqSDw4osDj_oTL4ENQXstejFA_rT2QV-6t6ARpgg-s_PHxQQtLAaUEkkUrNy2du6ZvgrKUmhqn4jNUTj7fRK0ZV-10ndhAnDMFZ5yYptFNUzqtKRD4FItKchvQ5VhlVTvK0Tzdr84og9uUGdBl8OPdzAFr7yEjDhJXwqSm5EAyLRNTEQsoBa2kh" alt="Sample laboratory optical frame with cyan object and anomaly bounding boxes" class="w-full h-full object-cover">
+
+          <!-- Bounding Box 1: object 0.94 -->
+          <div class="absolute left-[25%] top-[21%] w-[39%] h-[47%] border border-[#4FE3FF] shadow-[0_0_16px_rgba(79,227,255,0.2)] pointer-events-none">
+            <span class="absolute -top-6 left-0 px-2 py-0.5 bg-[#05070D]/90 border border-[#4FE3FF] font-mono-label text-[11px] text-[#4FE3FF] tabular-nums">
+              object 0.94
+            </span>
+          </div>
+
+          <!-- Bounding Box 2: anomaly 0.87 -->
+          <div class="absolute left-[67%] top-[35%] w-[22%] h-[37%] border border-[#4FE3FF] shadow-[0_0_16px_rgba(79,227,255,0.2)] pointer-events-none">
+            <span class="absolute -top-6 left-0 px-2 py-0.5 bg-[#05070D]/90 border border-[#4FE3FF] font-mono-label text-[11px] text-[#4FE3FF] tabular-nums">
+              anomaly 0.87
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: JSON Output Panel in Mono Font -->
+        <div class="lg:col-span-5 p-6 rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">STRUCTURED OUTPUT</span>
+            <span class="font-mono-label text-[11px] text-zinc-400 tabular-nums">JSON // 18ms</span>
+          </div>
+
+          <pre class="font-mono-label text-[12.5px] leading-[1.7] text-[#A5B0C4] overflow-x-auto m-0"><code>{
+  <span class="text-white">&#34;frame_id&#34;</span>: <span class="text-[#4FE3FF]">&#34;lab_opt_094&#34;</span>,
+  <span class="text-white">&#34;detections&#34;</span>: [
+    {
+      <span class="text-white">&#34;label&#34;</span>: <span class="text-[#4FE3FF]">&#34;object&#34;</span>,
+      <span class="text-white">&#34;confidence&#34;</span>: <span class="text-[#4FE3FF]">0.94</span>,
+      <span class="text-white">&#34;bbox&#34;</span>: [0.25, 0.21, 0.64, 0.68]
+    },
+    {
+      <span class="text-white">&#34;label&#34;</span>: <span class="text-[#7C6CFF]">&#34;anomaly&#34;</span>,
+      <span class="text-white">&#34;confidence&#34;</span>: <span class="text-[#4FE3FF]">0.87</span>,
+      <span class="text-white">&#34;bbox&#34;</span>: [0.67, 0.35, 0.89, 0.72]
+    }
+  ],
+  <span class="text-white">&#34;tool_calls&#34;</span>: [<span class="text-[#4FE3FF]">&#34;crop_roi&#34;</span>, <span class="text-[#4FE3FF]">&#34;verify_edges&#34;</span>],
+  <span class="text-white">&#34;decision&#34;</span>: <span class="text-[#4FE3FF]">&#34;flag_calibration_drift&#34;</span>
+}</code></pre>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="font-mono-label text-[11px] text-zinc-500">VERIFIED BY AGENT</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[#4FE3FF]"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+</body></html>

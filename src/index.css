@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Base Palette: Night Forest
+   *   bg #0B120F | surface #131D18 | text #E6EBDD | muted #86948A
+   *   accent #D9B26A | secondary #5E8F73 | line #23332B
+   *
+   * Active Cinematic Color Grade (Teal Shadow / Ember Signal):
+   *   bg #0C1416 | surface #142024 | text #EDE6DA | muted #8A9A98
+   *   accent #E08A4C | secondary #3E7C7B | line #243538
+   */
+  :root {
+    --rgb-bg: 12 20 22; /* #0C1416 */
+    --rgb-shadow: 9 16 18; /* deep cool shadow, lifted above pure black */
+    --rgb-surface: 20 32 36; /* #142024 */
+    --rgb-surface-elevated: 26 42 47; /* subtle lifted surface */
+    --rgb-text: 237 230 218; /* #EDE6DA */
+    --rgb-muted: 138 154 152; /* #8A9A98 */
+    --rgb-accent: 224 138 76; /* #E08A4C */
+    --rgb-on-accent: 16 20 22;
+    --rgb-secondary: 62 124 123; /* #3E7C7B */
+    --rgb-line: 36 53 56; /* #243538 */
+    --rgb-line-bright: 49 72 76;
+
+    --color-bg: rgb(var(--rgb-bg));
+    --color-shadow: rgb(var(--rgb-shadow));
+    --color-surface: rgb(var(--rgb-surface));
+    --color-surface-elevated: rgb(var(--rgb-surface-elevated));
+    --color-text: rgb(var(--rgb-text));
+    --color-muted: rgb(var(--rgb-muted));
+    --color-accent: rgb(var(--rgb-accent));
+    --color-on-accent: rgb(var(--rgb-on-accent));
+    --color-secondary: rgb(var(--rgb-secondary));
+    --color-line: rgb(var(--rgb-line));
+    --color-line-bright: rgb(var(--rgb-line-bright));
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Cinematic Film Grade & Lighting (Low-Saturation Teal -> Ember)
+   ========================================================================== */
+
+/* Faint low-saturation teal-to-orange key light source (mounted solely on fixed viewport backdrop, zero section seams) */
+.key-light {
+  background: radial-gradient(
+    ellipse 62% 52% at 74% 26%,
+    rgb(var(--rgb-accent) / 0.11) 0%,
+    rgb(var(--rgb-secondary) / 0.13) 30%,
+    rgb(var(--rgb-secondary) / 0.045) 56%,
+    rgb(var(--rgb-bg) / 0) 80%
+  );
+}
+
+/* Low-saturation atmospheric haze across fixed viewport backdrop */
+.atmospheric-haze {
+  background:
+    radial-gradient(
+      ellipse 72% 56% at 68% 32%,
+      rgb(var(--rgb-secondary) / 0.11) 0%,
+      rgb(var(--rgb-accent) / 0.038) 46%,
+      rgb(var(--rgb-bg) / 0) 78%
+    ),
+    radial-gradient(
+      ellipse 68% 52% at 22% 74%,
+      rgb(var(--rgb-secondary) / 0.075) 0%,
+      rgb(var(--rgb-accent) / 0.02) 48%,
+      rgb(var(--rgb-bg) / 0) 78%
+    );
+}
+
+/* Global subtle page vignette */
+.vignette-overlay {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(var(--rgb-bg) / 0) 56%,
+    rgb(var(--rgb-shadow) / 0.68) 100%
+  );
+}
+
+/*
+ * Film Grade Layer (8–12% strength):
+ * - Slightly lifted blacks (soft teal-slate base lift so darks never crush)
+ * - Faint warm ember tint in upper-right highlights
+ * - Cool deep teal tint in lower-left shadows
+ */
+.film-grade-overlay {
+  background:
+    radial-gradient(
+      ellipse 85% 70% at 76% 20%,
+      rgb(var(--rgb-accent) / 0.09) 0%,
+      rgb(var(--rgb-accent) / 0) 64%
+    ),
+    radial-gradient(
+      ellipse 90% 78% at 22% 84%,
+      rgb(var(--rgb-secondary) / 0.11) 0%,
+      rgb(var(--rgb-secondary) / 0) 68%
+    ),
+    linear-gradient(
+      165deg,
+      rgb(var(--rgb-accent) / 0.03) 0%,
+      rgb(var(--rgb-surface) / 0.08) 48%,
+      rgb(var(--rgb-secondary) / 0.05) 100%
+    );
+  mix-blend-mode: screen;
+}
+
+/* Very subtle optical lens-bloom on highlighted hero words (<5% accent usage) */
+.hero-lens-bloom {
+  color: var(--color-accent);
+  text-shadow:
+    0 0 22px rgb(var(--rgb-accent) / 0.34),
+    0 0 44px rgb(var(--rgb-secondary) / 0.2),
+    0 8px 32px rgb(var(--rgb-shadow) / 0.68);
+}
+
+.hero-headline-shadow {
+  text-shadow: 0 8px 32px rgb(var(--rgb-shadow) / 0.68);
+}
+
+.hero-cinema-title {
+  font-size: clamp(2.75rem, 7.8vw, 8.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.nav-pill-shadow {
+  box-shadow: 0 12px 36px rgb(var(--rgb-shadow) / 0.62);
+}
+
+/* ==========================================================================
+   Intro Sequence Depth Elements (Secondary Teal Haze & Falloff)
+   ========================================================================== */
+.dot-grid-fade {
+  background-image: radial-gradient(
+    rgb(var(--rgb-secondary) / 0.24) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 55% at 50% 55%,
+    rgb(var(--rgb-bg) / 0.85) 0%,
+    rgb(var(--rgb-bg) / 0) 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 55% at 50% 55%,
+    rgb(var(--rgb-bg) / 0.85) 0%,
+    rgb(var(--rgb-bg) / 0) 78%
+  );
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+.scroll-indicator-bar {
+  animation: scroll-line 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.right-light-orb {
+  background: radial-gradient(
+    ellipse 52% 40% at 88% 50%,
+    rgb(var(--rgb-secondary) / 0.22) 0%,
+    rgb(var(--rgb-accent) / 0.07) 38%,
+    rgb(var(--rgb-bg) / 0) 72%
+  );
+}
+
+.right-light-beam {
+  background: linear-gradient(
+    270deg,
+    rgb(var(--rgb-accent) / 0.36) 0%,
+    rgb(var(--rgb-secondary) / 0.32) 45%,
+    rgb(var(--rgb-bg) / 0) 100%
+  );
+}
+
+@keyframes beam-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-12px);
+  }
+}
+
+.animate-beam {
+  animation: beam-breathe 6s ease-in-out infinite;
+}
+
+.follow-glow-text,
+.cyan-glow-text {
+  color: var(--color-accent);
+  text-shadow:
+    0 0 26px rgb(var(--rgb-accent) / 0.46),
+    0 0 12px rgb(var(--rgb-secondary) / 0.28);
+}
+
+.decide-ambient-glow {
+  background: radial-gradient(
+    ellipse 48% 38% at 72% 50%,
+    rgb(var(--rgb-secondary) / 0.14) 0%,
+    rgb(var(--rgb-accent) / 0.045) 40%,
+    rgb(var(--rgb-bg) / 0) 74%
+  );
+}
+
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.node-pulse {
+  animation: pulse-node 3.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Prompt Cursor & Grid
+   ========================================================================== */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cyan-cursor {
+  animation: cursor-blink 1.05s step-end infinite;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--rgb-line) / 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--rgb-line) / 0.42) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ==========================================================================
+   Closing CTA (Secondary Teal Depth Falloff + Accent Primary Button)
+   ========================================================================== */
+.closing-glow {
+  background: radial-gradient(
+    ellipse 52% 38% at 50% 50%,
+    rgb(var(--rgb-secondary) / 0.14) 0%,
+    rgb(var(--rgb-accent) / 0.05) 38%,
+    rgb(var(--rgb-bg) / 0) 72%
+  );
+}
+
+.cta-glow {
+  box-shadow: 0 0 28px rgb(var(--rgb-accent) / 0.34);
+}
+
+.cta-glow:hover {
+  box-shadow: 0 0 40px rgb(var(--rgb-accent) / 0.5);
+}
+
+/* ==========================================================================
+   Code Top Blur Mask (Uses token alpha, no hardcoded black)
+   ========================================================================== */
+.code-cutoff-blur {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(var(--rgb-bg) / 1) 0%,
+    rgb(var(--rgb-bg) / 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(var(--rgb-bg) / 1) 0%,
+    rgb(var(--rgb-bg) / 0) 100%
+  );
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator-bar {
+    animation: none;
+    opacity: 0.7;
+    transform: none;
+  }
+  .animate-beam,
+  .node-pulse {
+    animation: none;
+    transform: none;
+  }
+  .cyan-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

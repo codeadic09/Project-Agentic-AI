@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>See it in action — Agentic World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#05070D',
+            obsidian: '#0A0F1A',
+            cyan: {
+              DEFAULT: '#4FE3FF',
+              glow: 'rgba(79, 227, 255, 0.25)',
+            },
+            violet: {
+              DEFAULT: '#7C6CFF',
+            },
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #05070D;
+      color: #F3F6FC;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+    .animate-scroll-arrow {
+      animation: floatDown 1.8s ease-in-out infinite;
+    }
+
+    @keyframes eqBar1 { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+    @keyframes eqBar2 { 0%, 100% { height: 12px; } 50% { height: 5px; } }
+    @keyframes eqBar3 { 0%, 100% { height: 6px; } 50% { height: 16px; } }
+    @keyframes eqBar4 { 0%, 100% { height: 14px; } 50% { height: 6px; } }
+    @keyframes eqBar5 { 0%, 100% { height: 5px; } 50% { height: 11px; } }
+
+    .waveform-active .bar-1 { animation: eqBar1 0.7s ease-in-out infinite; }
+    .waveform-active .bar-2 { animation: eqBar2 0.55s ease-in-out infinite; }
+    .waveform-active .bar-3 { animation: eqBar3 0.8s ease-in-out infinite; }
+    .waveform-active .bar-4 { animation: eqBar4 0.6s ease-in-out infinite; }
+    .waveform-active .bar-5 { animation: eqBar5 0.75s ease-in-out infinite; }
+
+    .waveform-muted .eq-bar {
+      height: 3px !important;
+      animation: none !important;
+      opacity: 0.35;
+    }
+
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { top: 92%; opacity: 0; }
+    }
+    .animate-scan {
+      animation: scanLine 4.2s linear infinite;
+    }
+
+    /* Subtle ambient background grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#F3F6FC] antialiased selection:bg-[#4FE3FF]/20 selection:text-[#4FE3FF]">
+
+  <!-- Tall ~300vh scroll-controlled section -->
+  <section id="see-it-in-action" class="relative w-full min-h-[2652px] bg-[#05070D] bg-grid" data-stitch-vh="min-h-[2652px]===min-h-[300vh]">
+    <!-- Ambient top/center glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute left-1/2 top-1/2 h-[640px] w-[960px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4FE3FF]/[0.05] blur-[140px]"></div>
+      <div class="absolute left-1/4 top-1/3 h-[420px] w-[420px] rounded-full bg-[#7C6CFF]/[0.04] blur-[120px]"></div>
+    </div>
+
+    <!-- Sticky viewport-centered player container -->
+    <div class="sticky top-0 flex min-h-[884px] w-full flex-col items-center justify-center px-4 py-6 sm:px-8 lg:px-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="relative z-10 w-full max-w-[960px]">
+
+        <!-- Top header & scroll cue -->
+        <div class="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div class="mb-1.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#4FE3FF]">
+              <span>SCROLL TO PLAY</span>
+              <svg class="h-3.5 w-3.5 animate-scroll-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <h2 class="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              See it in action
+            </h2>
+          </div>
+
+          <!-- Compact interactive state switcher (Idle / Playing / Muted / End) -->
+          <div class="flex items-center gap-1 self-start rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md sm:self-auto" role="group" aria-label="Player state">
+            <button type="button" data-state-btn="idle" class="state-btn rounded-full px-2.5 py-1 font-mono text-[11px] transition-colors bg-[#4FE3FF]/15 text-[#4FE3FF]">Idle</button>
+            <button type="button" data-state-btn="playing" class="state-btn rounded-full px-2.5 py-1 font-mono text-[11px] text-white/55 transition-colors hover:text-white">Playing</button>
+            <button type="button" data-state-btn="muted" class="state-btn rounded-full px-2.5 py-1 font-mono text-[11px] text-white/55 transition-colors hover:text-white">Muted</button>
+            <button type="button" data-state-btn="end" class="state-btn rounded-full px-2.5 py-1 font-mono text-[11px] text-white/55 transition-colors hover:text-white">End</button>
+          </div>
+        </div>
+
+        <!-- 16:9 Video Frame -->
+        <div id="video-frame" class="group relative aspect-video w-full overflow-hidden rounded-[20px] border border-white/15 bg-[#0A0F1A] shadow-[0_0_55px_rgba(79,227,255,0.16)]">
+          <!-- Video still / active scene -->
+          <div id="video-surface" class="relative h-full w-full transition-opacity duration-500">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoovgmsKtoD9JLkhq3f9TIlLy6FSs1YBmnw1TNbw17ZwHIbB5sCZe7-54Wlz8iDO_ljHqSDw4osDj_oTL4ENQXstejFA_rT2QV-6t6ARpgg-s_PHxQQtLAaUEkkUrNy2du6ZvgrKUmhqn4jNUTj7fRK0ZV-10ndhAnDMFZ5yYptFNUzqtKRD4FItKchvQ5VhlVTvK0Tzdr84og9uUGdBl8OPdzAFr7yEjDhJXwqSm5EAyLRNTEQsoBa2kh" alt="Agentic vision analysis demo frame" class="h-full w-full object-cover object-center brightness-[0.82] contrast-[1.08]">
+            <!-- Subtle dark vignette -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070D]/80 via-transparent to-[#05070D]/35"></div>
+
+            <!-- Subtle scan line during Playing / Muted -->
+            <div id="scan-beam" class="pointer-events-none absolute left-0 right-0 hidden h-[2px] bg-gradient-to-r from-transparent via-[#4FE3FF]/80 to-transparent shadow-[0_0_16px_#4FE3FF] animate-scan"></div>
+
+            <!-- Bounding Box 1: object 0.94 -->
+            <div id="bbox-1" class="pointer-events-none absolute left-[16%] top-[22%] h-[42%] w-[28%] rounded-md border border-[#4FE3FF]/90 bg-[#4FE3FF]/[0.06] shadow-[0_0_20px_rgba(79,227,255,0.2)] transition-all duration-300">
+              <div class="absolute -top-6 left-0 flex items-center gap-1.5 rounded bg-[#05070D]/90 px-2 py-0.5 font-mono text-[11px] text-[#4FE3FF] border border-[#4FE3FF]/40 backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#4FE3FF]"></span>
+                <span>object 0.94</span>
+              </div>
+              <!-- Corner ticks -->
+              <span class="absolute -left-px -top-px h-2.5 w-2.5 border-l-2 border-t-2 border-[#4FE3FF]"></span>
+              <span class="absolute -right-px -top-px h-2.5 w-2.5 border-r-2 border-t-2 border-[#4FE3FF]"></span>
+              <span class="absolute -bottom-px -left-px h-2.5 w-2.5 border-b-2 border-l-2 border-[#4FE3FF]"></span>
+              <span class="absolute -bottom-px -right-px h-2.5 w-2.5 border-b-2 border-r-2 border-[#4FE3FF]"></span>
+            </div>
+
+            <!-- Bounding Box 2: anomaly 0.87 -->
+            <div id="bbox-2" class="pointer-events-none absolute left-[53%] top-[34%] h-[34%] w-[25%] rounded-md border border-[#4FE3FF]/85 bg-[#4FE3FF]/[0.05] shadow-[0_0_20px_rgba(79,227,255,0.16)] transition-all duration-300">
+              <div class="absolute -top-6 left-0 flex items-center gap-1.5 rounded bg-[#05070D]/90 px-2 py-0.5 font-mono text-[11px] text-[#4FE3FF] border border-[#4FE3FF]/40 backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#7C6CFF]"></span>
+                <span>anomaly 0.87</span>
+              </div>
+              <span class="absolute -left-px -top-px h-2.5 w-2.5 border-l-2 border-t-2 border-[#4FE3FF]"></span>
+              <span class="absolute -right-px -top-px h-2.5 w-2.5 border-r-2 border-t-2 border-[#4FE3FF]"></span>
+              <span class="absolute -bottom-px -left-px h-2.5 w-2.5 border-b-2 border-l-2 border-[#4FE3FF]"></span>
+              <span class="absolute -bottom-px -right-px h-2.5 w-2.5 border-b-2 border-r-2 border-[#4FE3FF]"></span>
+            </div>
+
+            <!-- Top-left live telemetry HUD inside frame -->
+            <div class="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/10 bg-[#05070D]/75 px-3 py-1 font-mono text-[11px] text-white/75 backdrop-blur-md">
+              <span id="live-dot" class="h-1.5 w-1.5 rounded-full bg-[#4FE3FF]"></span>
+              <span id="hud-chapter">CHAPTER 01 · INPUT</span>
+            </div>
+          </div>
+
+          <!-- IDLE OVERLAY: Large circular play button + "Click to start with sound" hint -->
+          <div id="idle-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-[#05070D]/35 backdrop-blur-[1px] transition-opacity duration-300">
+            <button id="play-btn" type="button" aria-label="Play video with sound" class="group/play flex h-20 w-20 items-center justify-center rounded-full border border-[#4FE3FF]/60 bg-[#05070D]/75 text-[#4FE3FF] shadow-[0_0_40px_rgba(79,227,255,0.3)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#4FE3FF] hover:bg-[#4FE3FF]/15 sm:h-24 sm:w-24">
+              <svg class="ml-1 h-8 w-8 sm:h-9 sm:w-9" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"></path>
+              </svg>
+            </button>
+            <span class="mt-4 rounded-full border border-white/10 bg-[#05070D]/80 px-3.5 py-1 font-mono text-xs text-white/80 backdrop-blur-md">
+              Click to start with sound
+            </span>
+          </div>
+
+          <!-- END OVERLAY: Video fades out, Replay button + Continue arrow -->
+          <div id="end-overlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#05070D]/90 opacity-0 backdrop-blur-md transition-opacity duration-500">
+            <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#4FE3FF]">DEMO COMPLETE</p>
+            <h3 class="mb-6 font-display text-2xl font-semibold text-white sm:text-3xl">From pixels to action in 45s</h3>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button id="replay-btn" type="button" class="flex items-center gap-2 rounded-full border border-[#4FE3FF]/60 bg-[#4FE3FF]/15 px-5 py-2.5 font-mono text-xs font-medium text-[#4FE3FF] shadow-[0_0_24px_rgba(79,227,255,0.22)] transition-all hover:bg-[#4FE3FF]/25">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span>Replay</span>
+              </button>
+              <a href="#next-section" id="continue-btn" class="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-medium text-white/85 transition-all hover:border-white/30 hover:bg-white/[0.08]">
+                <span>Continue</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar & Chapter Markers -->
+        <div class="mt-4 sm:mt-5">
+          <!-- Thin cyan progress track -->
+          <div id="progress-track" class="relative h-1.5 w-full cursor-pointer rounded-full bg-white/10">
+            <div id="progress-fill" class="h-full rounded-full bg-[#4FE3FF] shadow-[0_0_12px_#4FE3FF] transition-all duration-200" style="width: 26.6%;"></div>
+            <!-- Chapter marker dots on the bar -->
+            <button type="button" data-chapter="0" aria-label="Chapter 1: Input" class="chapter-dot absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full border border-[#05070D] bg-[#4FE3FF] shadow-[0_0_8px_#4FE3FF]" style="left: 0%;"></button>
+            <button type="button" data-chapter="1" aria-label="Chapter 2: Reasoning" class="chapter-dot absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-[#05070D] bg-white/40 hover:bg-[#4FE3FF]" style="left: 26.6%;"></button>
+            <button type="button" data-chapter="2" aria-label="Chapter 3: Tool calls" class="chapter-dot absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-[#05070D] bg-white/40 hover:bg-[#4FE3FF]" style="left: 58%;"></button>
+            <button type="button" data-chapter="3" aria-label="Chapter 4: Output" class="chapter-dot absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-[#05070D] bg-white/40 hover:bg-[#4FE3FF]" style="left: 84%;"></button>
+          </div>
+
+          <!-- Timecodes & Chapter Labels -->
+          <div class="mt-2.5 flex items-center justify-between gap-2 font-mono text-[11px]">
+            <span id="time-current" class="text-[#4FE3FF]">00:12</span>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+              <button type="button" data-chapter="0" class="chapter-label text-[#4FE3FF] transition-colors">Input</button>
+              <button type="button" data-chapter="1" class="chapter-label text-white/45 transition-colors hover:text-white/80">Reasoning</button>
+              <button type="button" data-chapter="2" class="chapter-label text-white/45 transition-colors hover:text-white/80">Tool calls</button>
+              <button type="button" data-chapter="3" class="chapter-label text-white/45 transition-colors hover:text-white/80">Output</button>
+            </div>
+
+            <span class="text-white/50">00:45</span>
+          </div>
+        </div>
+
+        <!-- Bottom Controls: Sound on left, Dynamic Caption on right (stacks on mobile) -->
+        <div class="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 md:flex-row md:items-center md:justify-between">
+          <!-- Sound Control -->
+          <div class="flex items-center gap-3">
+            <button id="sound-toggle" type="button" class="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-white/85 transition-colors hover:border-[#4FE3FF]/40 hover:text-white">
+              <!-- Speaker Icon (Unmuted) -->
+              <svg id="icon-sound-on" class="h-4 w-4 text-[#4FE3FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <!-- Speaker Icon (Muted / crossed out) -->
+              <svg id="icon-sound-off" class="hidden h-4 w-4 text-white/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"></line>
+                <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"></line>
+              </svg>
+              <span>Music on / off</span>
+            </button>
+
+            <!-- Small animated audio waveform in cyan -->
+            <div id="waveform" class="waveform-muted flex h-5 items-center gap-[3px]" aria-hidden="true">
+              <span class="eq-bar bar-1 w-[2px] rounded-full bg-[#4FE3FF]"></span>
+              <span class="eq-bar bar-2 w-[2px] rounded-full bg-[#4FE3FF]"></span>
+              <span class="eq-bar bar-3 w-[2px] rounded-full bg-[#4FE3FF]"></span>
+              <span class="eq-bar bar-4 w-[2px] rounded-full bg-[#4FE3FF]"></span>
+              <span class="eq-bar bar-5 w-[2px] rounded-full bg-[#4FE3FF]"></span>
+            </div>
+
+            <span id="sound-note" class="font-sans text-xs text-white/45">
+              Click to enable sound.
+            </span>
+          </div>
+
+          <!-- Dynamic Chapter Caption -->
+          <div class="md:text-right">
+            <p id="chapter-caption" class="text-sm text-white/75">
+              The agent receives the image and extracts features.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Next section anchor -->
+    <div id="next-section" class="h-px w-full"></div>
+  </section>
+
+  <script>
+    (function () {
+      var chapters = [
+        {
+          label: 'Input',
+          hud: 'CHAPTER 01 · INPUT',
+          time: '00:12',
+          pct: 26.6,
+          caption: 'The agent receives the image and extracts features.'
+        },
+        {
+          label: 'Reasoning',
+          hud: 'CHAPTER 02 · REASONING',
+          time: '00:21',
+          pct: 46.6,
+          caption: 'Spatial reasoning maps objects, anomalies, and relationships.'
+        },
+        {
+          label: 'Tool calls',
+          hud: 'CHAPTER 03 · TOOL CALLS',
+          time: '00:32',
+          pct: 71.1,
+          caption: 'The agent invokes detection and telemetry tools in parallel.'
+        },
+        {
+          label: 'Output',
+          hud: 'CHAPTER 04 · OUTPUT',
+          time: '00:41',
+          pct: 91.1,
+          caption: 'Structured JSON and action plan are emitted in real time.'
+        }
+      ];
+
+      var currentState = 'idle'; // 'idle' | 'playing' | 'muted' | 'end'
+      var currentChapter = 0;
+
+      var idleOverlay = document.getElementById('idle-overlay');
+      var endOverlay = document.getElementById('end-overlay');
+      var videoSurface = document.getElementById('video-surface');
+      var scanBeam = document.getElementById('scan-beam');
+      var progressFill = document.getElementById('progress-fill');
+      var timeCurrent = document.getElementById('time-current');
+      var hudChapter = document.getElementById('hud-chapter');
+      var chapterCaption = document.getElementById('chapter-caption');
+      var waveform = document.getElementById('waveform');
+      var iconSoundOn = document.getElementById('icon-sound-on');
+      var iconSoundOff = document.getElementById('icon-sound-off');
+      var soundNote = document.getElementById('sound-note');
+
+      var playBtn = document.getElementById('play-btn');
+      var replayBtn = document.getElementById('replay-btn');
+      var soundToggle = document.getElementById('sound-toggle');
+      var stateBtns = document.querySelectorAll('.state-btn');
+      var chapterLabels = document.querySelectorAll('.chapter-label');
+      var chapterDots = document.querySelectorAll('.chapter-dot');
+      var sectionEl = document.getElementById('see-it-in-action');
+
+      function applyState(state) {
+        currentState = state;
+
+        // Update state switcher buttons
+        stateBtns.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-state-btn') === state;
+          btn.className = isActive
+            ? 'state-btn rounded-full px-2.5 py-1 font-mono text-[11px] transition-colors bg-[#4FE3FF]/15 text-[#4FE3FF]'
+            : 'state-btn rounded-full px-2.5 py-1 font-mono text-[11px] text-white/55 transition-colors hover:text-white';
+        });
+
+        // Overlays & scan beam
+        if (state === 'idle') {
+          idleOverlay.classList.remove('opacity-0', 'pointer-events-none');
+          endOverlay.classList.add('opacity-0', 'pointer-events-none');
+          videoSurface.classList.remove('opacity-20');
+          scanBeam.classList.add('hidden');
+        } else if (state === 'playing' || state === 'muted') {
+          idleOverlay.classList.add('opacity-0', 'pointer-events-none');
+          endOverlay.classList.add('opacity-0', 'pointer-events-none');
+          videoSurface.classList.remove('opacity-20');
+          scanBeam.classList.remove('hidden');
+        } else if (state === 'end') {
+          idleOverlay.classList.add('opacity-0', 'pointer-events-none');
+          endOverlay.classList.remove('opacity-0', 'pointer-events-none');
+          videoSurface.classList.add('opacity-20');
+          scanBeam.classList.add('hidden');
+          setProgress(100, '00:45', 3);
+        }
+
+        // Sound & waveform
+        var isSoundOn = state === 'playing';
+        if (isSoundOn) {
+          waveform.classList.remove('waveform-muted');
+          waveform.classList.add('waveform-active');
+          iconSoundOn.classList.remove('hidden');
+          iconSoundOff.classList.add('hidden');
+          soundNote.textContent = 'Ambient synth active.';
+        } else if (state === 'muted') {
+          waveform.classList.remove('waveform-active');
+          waveform.classList.add('waveform-muted');
+          iconSoundOn.classList.add('hidden');
+          iconSoundOff.classList.remove('hidden');
+          soundNote.textContent = 'Sound muted.';
+        } else {
+          waveform.classList.remove('waveform-active');
+          waveform.classList.add('waveform-muted');
+          iconSoundOn.classList.remove('hidden');
+          iconSoundOff.classList.add('hidden');
+          soundNote.textContent = 'Click to enable sound.';
+        }
+      }
+
+      function setProgress(pct, timeStr, chapterIdx) {
+        progressFill.style.width = pct + '%';
+        timeCurrent.textContent = timeStr;
+        currentChapter = chapterIdx;
+        var ch = chapters[chapterIdx] || chapters[0];
+        hudChapter.textContent = ch.hud;
+        chapterCaption.textContent = ch.caption;
+
+        chapterLabels.forEach(function (lbl, idx) {
+          lbl.className = idx === chapterIdx
+            ? 'chapter-label text-[#4FE3FF] transition-colors'
+            : 'chapter-label text-white/45 transition-colors hover:text-white/80';
+        });
+
+        chapterDots.forEach(function (dot, idx) {
+          dot.className = idx <= chapterIdx
+            ? 'chapter-dot absolute top-1/2 -translate-y-1/2 h-3 w-3 rounded-full border border-[#05070D] bg-[#4FE3FF] shadow-[0_0_8px_#4FE3FF]'
+            : 'chapter-dot absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-[#05070D] bg-white/40 hover:bg-[#4FE3FF]';
+        });
+      }
+
+      function formatTime(seconds) {
+        var s = Math.max(0, Math.min(45, Math.round(seconds)));
+        return '00:' + (s < 10 ? '0' + s : s);
+      }
+
+      // Click handlers
+      playBtn.addEventListener('click', function () {
+        applyState('playing');
+      });
+
+      replayBtn.addEventListener('click', function () {
+        setProgress(chapters[0].pct, chapters[0].time, 0);
+        applyState('playing');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      soundToggle.addEventListener('click', function () {
+        if (currentState === 'playing') {
+          applyState('muted');
+        } else {
+          applyState('playing');
+        }
+      });
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-state-btn');
+          if (target === 'playing' && currentState === 'end') {
+            setProgress(chapters[0].pct, chapters[0].time, 0);
+          }
+          applyState(target);
+        });
+      });
+
+      function jumpToChapter(idx) {
+        var ch = chapters[idx];
+        if (!ch) return;
+        setProgress(ch.pct, ch.time, idx);
+        if (currentState === 'idle' || currentState === 'end') {
+          applyState('playing');
+        }
+      }
+
+      chapterLabels.forEach(function (lbl) {
+        lbl.addEventListener('click', function () {
+          jumpToChapter(parseInt(lbl.getAttribute('data-chapter'), 10));
+        });
+      });
+
+      chapterDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          jumpToChapter(parseInt(dot.getAttribute('data-chapter'), 10));
+        });
+      });
+
+      // Scroll-driven playback
+      window.addEventListener('scroll', function () {
+        var maxScroll = sectionEl.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+        var ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+
+        if (ratio > 0.02 && currentState === 'idle') {
+          applyState('playing');
+        }
+
+        if (ratio >= 0.96) {
+          applyState('end');
+          return;
+        }
+
+        if (currentState === 'end' && ratio < 0.92) {
+          applyState('playing');
+        }
+
+        var pct = Math.max(4, Math.round(ratio * 1000) / 10);
+        var secs = ratio * 45;
+        var chIdx = ratio < 0.27 ? 0 : ratio < 0.58 ? 1 : ratio < 0.84 ? 2 : 3;
+        setProgress(pct, formatTime(secs), chIdx);
+      }, { passive: true });
+
+      // Initialize default Idle state at 00:12 (Chapter 01)
+      setProgress(chapters[0].pct, chapters[0].time, 0);
+      applyState('idle');
+    })();
+  </script>
+
+
+</body></html>

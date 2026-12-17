@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 / DECIDE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono-label {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cyan-glow-text {
+      color: #4FE3FF;
+      text-shadow: 0 0 26px rgba(79, 227, 255, 0.45);
+    }
+    @keyframes pulse-node {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .node-pulse {
+      animation: pulse-node 3.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .node-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased">
+  <section class="relative w-full min-h-[884px] bg-black flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Ghost reference of previous line dimmed at the top -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16 pt-14">
+      <p class="font-display font-medium text-white/20 tracking-[-0.02em] text-[clamp(1.1rem,2vw,1.65rem)]">
+        Then it learned to follow them.
+      </p>
+    </div>
+
+    <!-- Centered-left headline + minimal node-and-branch diagram -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16 my-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+        <div class="lg:col-span-7 flex flex-col items-start gap-4">
+          <span class="font-mono-label text-[12px] leading-none tracking-[0.22em] uppercase text-zinc-400">
+            02 / DECIDE
+          </span>
+          <h1 class="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(1.75rem,3.8vw,3.4rem)]">
+            Now it <span class="cyan-glow-text">decides</span> what to do next.
+          </h1>
+        </div>
+
+        <!-- Minimal Node-and-Branch Decision Path Diagram -->
+        <div class="lg:col-span-5 flex items-center justify-start lg:justify-end">
+          <svg viewBox="0 0 460 280" class="w-full max-w-[460px] h-auto overflow-visible" aria-label="Minimal decision path node and branch diagram">
+            <defs>
+              <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Inactive secondary branches (thin 1px lines) -->
+            <g fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1">
+              <path d="M 16 140 C 80 140, 100 62, 176 62 L 296 62"></path>
+              <path d="M 16 140 C 80 140, 100 218, 176 218 L 280 218"></path>
+              <path d="M 176 62 C 225 62, 240 28, 300 28"></path>
+              <path d="M 220 140 C 275 140, 290 190, 356 190"></path>
+            </g>
+
+            <!-- Active chosen decision path (cyan glowing thin line) -->
+            <g fill="none" stroke="#4FE3FF" stroke-opacity="0.78" stroke-width="1.25">
+              <path d="M 16 140 L 140 140 C 195 140, 210 108, 275 108 L 418 108"></path>
+            </g>
+
+            <!-- Subtle endpoint dots (dimmed) -->
+            <g fill="rgba(255, 255, 255, 0.35)">
+              <circle cx="176" cy="62" r="2.5"></circle>
+              <circle cx="296" cy="62" r="2.5"></circle>
+              <circle cx="300" cy="28" r="2"></circle>
+              <circle cx="176" cy="218" r="2.5"></circle>
+              <circle cx="280" cy="218" r="2.5"></circle>
+              <circle cx="356" cy="190" r="2.5"></circle>
+            </g>
+
+            <!-- Glowing decision nodes along active path -->
+            <g filter="url(#dotGlow)" class="node-pulse">
+              <circle cx="16" cy="140" r="4" fill="#4FE3FF"></circle>
+              <circle cx="140" cy="140" r="3.5" fill="#4FE3FF"></circle>
+              <circle cx="275" cy="108" r="3.5" fill="#4FE3FF"></circle>
+              <circle cx="418" cy="108" r="4.5" fill="#4FE3FF"></circle>
+            </g>
+
+            <!-- Minimal mono labels on decision endpoints -->
+            <g class="font-mono-label" font-size="10" letter-spacing="1.5" fill="rgba(255, 255, 255, 0.32)">
+              <text x="312" y="65">BRANCH_A</text>
+              <text x="294" y="221">BRANCH_C</text>
+            </g>
+            <text x="372" y="92" class="font-mono-label" font-size="10" letter-spacing="1.8" fill="#4FE3FF">EXECUTE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom spacer -->
+    <div class="h-14" aria-hidden="true"></div>
+  </section>
+
+
+</body></html>

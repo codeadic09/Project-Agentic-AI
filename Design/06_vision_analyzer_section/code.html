@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 / VISION ANALYZER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070D;
+      color: #EDF2FA;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+    .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#EDF2FA] antialiased">
+  <section class="relative w-full min-h-[884px] bg-[#05070D] flex items-center py-12 px-8 md:px-16 overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[1320px] mx-auto flex flex-col gap-6">
+
+      <!-- Section Label -->
+      <div class="flex items-center justify-between">
+        <span class="font-mono-label text-[12px] tracking-[0.22em] uppercase text-[#4FE3FF]">
+          06 / VISION WORKSPACE
+        </span>
+        <span class="font-mono-label text-[11px] tracking-[0.16em] uppercase text-zinc-500">
+          INTERACTIVE FRONTEND PROTOTYPE
+        </span>
+      </div>
+
+      <!-- Large Glass Panel -->
+      <div class="w-full rounded-md bg-white/[0.03] backdrop-blur-md border border-white/10 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left: Drag-and-Drop Image Upload Area + Action Buttons -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+          <label id="dropzone" for="file-upload" class="relative flex-1 min-h-[360px] rounded-md border border-dashed border-white/20 hover:border-[#4FE3FF]/70 bg-[#0B0E17]/75 flex flex-col items-center justify-center p-6 text-center cursor-pointer overflow-hidden transition-colors">
+            <input id="file-upload" type="file" accept="image/*" class="sr-only">
+
+            <!-- Empty Upload Prompt -->
+            <div id="upload-empty" class="flex flex-col items-center gap-4">
+              <div class="w-12 h-12 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-[#4FE3FF]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <p class="font-display font-medium text-[18px] text-white">
+                  Drop an image here to analyze
+                </p>
+                <p class="font-mono-label text-[12px] text-[#8995AD]">
+                  PNG, JPG, WEBP // CLICK OR DRAG
+                </p>
+              </div>
+            </div>
+
+            <!-- Preview Image (Hidden until sample/upload) -->
+            <img id="preview-img" src alt="Uploaded frame preview" hidden class="absolute inset-0 w-full h-full object-cover">
+          </label>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4">
+            <button id="analyze-btn" type="button" class="px-6 py-3 rounded-sm bg-[#4FE3FF] text-[#03262E] font-mono-label text-[13px] font-medium uppercase tracking-[0.12em] hover:opacity-90 transition-opacity">
+              Analyze image
+            </button>
+            <button id="sample-btn" type="button" class="px-6 py-3 rounded-sm border border-white/20 text-white font-mono-label text-[13px] font-medium uppercase tracking-[0.12em] hover:border-[#4FE3FF] hover:text-[#4FE3FF] transition-colors">
+              Try a sample
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Analysis Result Panel -->
+        <div class="lg:col-span-6 p-6 rounded-md bg-[#0B0E17]/80 border border-white/10 flex flex-col justify-between gap-6">
+          <!-- Detected Objects & Confidence Bars -->
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">DETECTED OBJECTS</span>
+              <span id="status-tag" class="font-mono-label text-[11px] text-[#8995AD] tabular-nums">READY // 3 CLASSES</span>
+            </div>
+
+            <div id="confidence-list" class="flex flex-col gap-4">
+              <!-- Row 1 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-mono-label text-[12px]">
+                  <span class="text-white">optical_sensor_array</span>
+                  <span class="text-[#4FE3FF] tabular-nums">0.94</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full w-[94%] rounded-full bg-[#4FE3FF]"></div>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-mono-label text-[12px]">
+                  <span class="text-white">calibration_anomaly</span>
+                  <span class="text-[#7C6CFF] tabular-nums">0.87</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full w-[87%] rounded-full bg-[#7C6CFF]"></div>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-mono-label text-[12px]">
+                  <span class="text-white">carbon_chassis</span>
+                  <span class="text-[#4FE3FF] tabular-nums">0.81</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full w-[81%] rounded-full bg-[#4FE3FF]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Agent Reasoning Log -->
+          <div class="flex flex-col gap-3 pt-4 border-t border-white/10">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#8995AD]">
+              AGENT REASONING LOG
+            </span>
+            <div id="reasoning-log" class="p-4 rounded-sm bg-[#05070D] border border-white/10 font-mono-label text-[12px] leading-[1.8] text-[#A5B0C4]">
+              <div><span class="text-[#4FE3FF]">[01] INGEST</span>   Frame normalized (1600x900)</div>
+              <div><span class="text-[#4FE3FF]">[02] PROPOSE</span>  2 high-entropy ROIs flagged</div>
+              <div><span class="text-[#7C6CFF]">[03] TOOL</span>     invoke(edge_mask, roi=01)</div>
+              <div><span class="text-[#4FE3FF]">[04] VERIFY</span>   Confidence 0.94 &gt;= threshold</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script data-stitch-original-script="8d1c289af8c5a8de===../images/vision_lab_sample.jpg|||92423072e07d5820===../images/vision_autonomous_sample.jpg">
+    (function () {
+      const fileInput = document.getElementById('file-upload');
+      const previewImg = document.getElementById('preview-img');
+      const uploadEmpty = document.getElementById('upload-empty');
+      const sampleBtn = document.getElementById('sample-btn');
+      const analyzeBtn = document.getElementById('analyze-btn');
+      const statusTag = document.getElementById('status-tag');
+
+      function showPreview(src) {
+        if (!previewImg || !uploadEmpty) return;
+        previewImg.src = src;
+        previewImg.removeAttribute('hidden');
+        uploadEmpty.setAttribute('hidden', '');
+      }
+
+      if (sampleBtn) {
+        sampleBtn.addEventListener('click', function () {
+          showPreview('https://lh3.googleusercontent.com/aida/ALJJyrDoovgmsKtoD9JLkhq3f9TIlLy6FSs1YBmnw1TNbw17ZwHIbB5sCZe7-54Wlz8iDO_ljHqSDw4osDj_oTL4ENQXstejFA_rT2QV-6t6ARpgg-s_PHxQQtLAaUEkkUrNy2du6ZvgrKUmhqn4jNUTj7fRK0ZV-10ndhAnDMFZ5yYptFNUzqtKRD4FItKchvQ5VhlVTvK0Tzdr84og9uUGdBl8OPdzAFr7yEjDhJXwqSm5EAyLRNTEQsoBa2kh');
+          if (statusTag) statusTag.textContent = 'SAMPLE LOADED // 3 CLASSES';
+        });
+      }
+
+      if (analyzeBtn) {
+        analyzeBtn.addEventListener('click', function () {
+          if (previewImg && previewImg.hasAttribute('hidden')) {
+            showPreview('https://lh3.googleusercontent.com/aida/ALJJyrD5qe6UNYECKtr2dbY2xY6Oy994yJMd0Wlq9MHoohUjCLItcZSqlBZj3PTRUHvhncx9Nu_Q4PaesrSMWBQSYNR6L7t2bqaFojjXb_JgFmGXAY6D6_-5xi-Y1R9_qdczVoZAdBhWYYDlMGaAVOcrnL-l8KzoT0JbDxOnNwaWSA5L5a-C2rYuPdifQCAOC9DWKrdXsA3KKTjZRXHM-YYDH7dtxZEL-Wi3QV1TxntPpWXs0DO539NtWxo3qzgEJ_-mGsRU');
+          }
+          if (statusTag) statusTag.textContent = 'ANALYZED // 18ms';
+        });
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            showPreview(ev.target.result);
+            if (statusTag) statusTag.textContent = 'CUSTOM FRAME // READY';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

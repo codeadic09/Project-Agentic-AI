@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Under the hood</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070D;
+      color: #EDF2FA;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+    .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-[#05070D] text-[#EDF2FA] antialiased">
+  <section class="relative w-full min-h-[884px] bg-[#05070D] flex items-center py-12 px-8 md:px-16 overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[1320px] mx-auto flex flex-col gap-10">
+
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col items-start gap-3">
+          <span class="font-mono-label text-[12px] leading-none tracking-[0.22em] uppercase text-[#4FE3FF]">
+            07 / SPECIFICATIONS
+          </span>
+          <h2 class="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(2rem,3.6vw,3.1rem)]">
+            Under the hood
+          </h2>
+        </div>
+        <span class="font-mono-label text-[11px] tracking-[0.16em] uppercase text-zinc-400 border border-white/10 px-3 py-1.5 rounded-sm">
+          ALL METRICS MARKED AS PLACEHOLDERS
+        </span>
+      </div>
+
+      <!-- 6-Tile Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Tile 1: Model architecture (5 cols) -->
+        <article class="md:col-span-5 p-6 rounded-md border border-white/10 bg-gradient-to-br from-[#4FE3FF]/[0.06] via-white/[0.02] to-transparent flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">MODEL ARCHITECTURE</span>
+            <span class="font-mono-label text-[10px] text-zinc-500">01</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-display font-semibold text-[22px] text-white">Vision-Agentic Backbone</h3>
+            <p class="font-body text-[14px] leading-relaxed text-[#A5B0C4]">
+              Hybrid spatial encoder paired with an autoregressive policy head for dynamic region-of-interest routing and tool dispatch.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-label text-[11px]">
+            <span class="text-white tabular-nums">~1.8B params</span>
+            <span class="text-zinc-500">[PLACEHOLDER]</span>
+          </div>
+        </article>
+
+        <!-- Tile 2: Training data (4 cols) -->
+        <article class="md:col-span-4 p-6 rounded-md border border-white/10 bg-gradient-to-br from-[#7C6CFF]/[0.07] via-white/[0.02] to-transparent flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#7C6CFF]">TRAINING DATA</span>
+            <span class="font-mono-label text-[10px] text-zinc-500">02</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 class="font-display font-semibold text-[22px] text-white">Visual Reasoning Traces</h3>
+            <p class="font-body text-[14px] leading-relaxed text-[#A5B0C4]">
+              Curated multi-step inspection trajectories combining annotated frames with verified tool-call sequences.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-label text-[11px]">
+            <span class="text-white tabular-nums">12.4M frames</span>
+            <span class="text-zinc-500">[PLACEHOLDER]</span>
+          </div>
+        </article>
+
+        <!-- Tile 3: Latency (3 cols) -->
+        <article class="md:col-span-3 p-6 rounded-md border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">LATENCY</span>
+            <span class="font-mono-label text-[10px] text-zinc-500">03</span>
+          </div>
+          <div class="flex flex-col gap-1 my-auto">
+            <span class="font-display font-bold text-[52px] leading-none tracking-[-0.03em] text-white tabular-nums">120 ms</span>
+            <span class="font-mono-label text-[11px] text-zinc-400">p95 target [PLACEHOLDER]</span>
+          </div>
+          <div class="pt-3 border-t border-white/10 font-mono-label text-[11px] text-zinc-500">
+            END-TO-END LOOP
+          </div>
+        </article>
+
+        <!-- Tile 4: Accuracy metrics (6 cols, with small line chart) -->
+        <article class="md:col-span-6 p-6 rounded-md border border-white/10 bg-gradient-to-tr from-[#4FE3FF]/[0.05] via-white/[0.02] to-transparent flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">ACCURACY METRICS</span>
+            <span class="font-mono-label text-[11px] text-zinc-400 tabular-nums">94.2% mAP [PLACEHOLDER]</span>
+          </div>
+
+          <!-- Small Line Chart -->
+          <div class="w-full pt-2">
+            <svg viewBox="0 0 460 110" class="w-full h-28 overflow-visible" aria-label="Placeholder accuracy curve line chart">
+              <defs>
+                <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4FE3FF" stop-opacity="0.24"></stop>
+                  <stop offset="100%" stop-color="#4FE3FF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Subtle baseline grid -->
+              <line x1="0" y1="95" x2="460" y2="95" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+              <line x1="0" y1="50" x2="460" y2="50" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" stroke-width="1"></line>
+              <!-- Area -->
+              <path d="M 0 88 L 76 74 L 152 62 L 228 48 L 304 34 L 380 24 L 460 16 L 460 95 L 0 95 Z" fill="url(#chartArea)"></path>
+              <!-- Line -->
+              <path d="M 0 88 L 76 74 L 152 62 L 228 48 L 304 34 L 380 24 L 460 16" fill="none" stroke="#4FE3FF" stroke-width="1.75"></path>
+              <!-- Endpoint dot -->
+              <circle cx="460" cy="16" r="3.5" fill="#4FE3FF"></circle>
+            </svg>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-label text-[11px] text-zinc-500">
+            <span>EPOCHS 01 → 100 [PLACEHOLDER]</span>
+            <span>EVAL SUITE V0</span>
+          </div>
+        </article>
+
+        <!-- Tile 5: Supported tasks (3 cols) -->
+        <article class="md:col-span-3 p-6 rounded-md border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#7C6CFF]">SUPPORTED TASKS</span>
+            <span class="font-mono-label text-[10px] text-zinc-500">05</span>
+          </div>
+          <ul class="flex flex-col gap-2 font-body text-[14px] text-[#A5B0C4]">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#4FE3FF]"></span>Object detection</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#7C6CFF]"></span>Anomaly flagging</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#4FE3FF]"></span>Region segmentation</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#4FE3FF]"></span>Structured Visual QA</li>
+          </ul>
+          <div class="pt-3 border-t border-white/10 font-mono-label text-[11px] text-zinc-500">
+            4 ACTIVE [PLACEHOLDER]
+          </div>
+        </article>
+
+        <!-- Tile 6: Roadmap (3 cols) -->
+        <article class="md:col-span-3 p-6 rounded-md border border-white/10 bg-gradient-to-tl from-[#7C6CFF]/[0.06] via-white/[0.02] to-transparent flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-[11px] tracking-[0.18em] uppercase text-[#4FE3FF]">ROADMAP</span>
+            <span class="font-mono-label text-[10px] text-zinc-500">06</span>
+          </div>
+          <div class="flex flex-col gap-2.5 font-mono-label text-[12px]">
+            <div class="flex items-center justify-between text-white">
+              <span>Q1 // Memory</span>
+              <span class="text-[#4FE3FF]">[PLACEHOLDER]</span>
+            </div>
+            <div class="flex items-center justify-between text-[#A5B0C4]">
+              <span>Q2 // Depth Tool</span>
+              <span class="text-zinc-500">[PLACEHOLDER]</span>
+            </div>
+            <div class="flex items-center justify-between text-[#A5B0C4]">
+              <span>Q3 // Edge 4-bit</span>
+              <span class="text-zinc-500">[PLACEHOLDER]</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/10 font-mono-label text-[11px] text-zinc-500">
+            2026 MILESTONES [PLACEHOLDER]
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+</body></html>

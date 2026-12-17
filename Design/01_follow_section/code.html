@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 / FOLLOW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono-label {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .right-light-orb {
+      background: radial-gradient(circle at 100% 50%, rgba(79, 227, 255, 0.34) 0%, rgba(124, 108, 255, 0.16) 32%, rgba(0, 0, 0, 0) 68%);
+    }
+    .right-light-beam {
+      background: linear-gradient(270deg, rgba(79, 227, 255, 0.55) 0%, rgba(124, 108, 255, 0.22) 45%, rgba(0, 0, 0, 0) 100%);
+    }
+    @keyframes beam-breathe {
+      0%, 100% { opacity: 0.72; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(-12px); }
+    }
+    .animate-beam {
+      animation: beam-breathe 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-beam { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased">
+  <section class="relative w-full min-h-[884px] bg-black flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Soft glowing orb & light beam entering from the right edge -->
+    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[62%] h-[82%] pointer-events-none" aria-hidden="true">
+      <div class="right-light-orb animate-beam w-full h-full"></div>
+    </div>
+    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[48%] h-[2px] pointer-events-none" aria-hidden="true">
+      <div class="right-light-beam animate-beam w-full h-full"></div>
+    </div>
+
+    <!-- Ghost reference of previous line dimmed at the top -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16 pt-14">
+      <p class="font-display font-medium text-white/20 tracking-[-0.02em] text-[clamp(1.1rem,2vw,1.65rem)]">
+        Software used to wait for instructions.
+      </p>
+    </div>
+
+    <!-- Centered-left main headline -->
+    <div class="relative z-10 w-full max-w-[1320px] mx-auto px-8 md:px-16 my-auto">
+      <div class="flex flex-col items-start gap-4">
+        <span class="font-mono-label text-[12px] leading-none tracking-[0.22em] uppercase text-zinc-400">
+          01 / FOLLOW
+        </span>
+        <h1 class="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(1.75rem,3.9vw,3.5rem)] md:whitespace-nowrap">
+          Then it learned to <span class="text-[#4FE3FF]">follow</span> them.
+        </h1>
+      </div>
+    </div>
+
+    <!-- Bottom spacer for vertical balance -->
+    <div class="h-14" aria-hidden="true"></div>
+  </section>
+
+
+</body></html>
