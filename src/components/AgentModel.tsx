@@ -241,19 +241,19 @@ export function AgentModel() {
           toggleActions: 'play none none reverse',
         },
       });
-      // Smooth scroll-out fade as section leaves top of viewport
+      // Smooth scroll-out fade only when section reaches very top of viewport
       gsap.fromTo(
         '[data-agent-stage]',
         { opacity: 1, y: 0 },
         {
           opacity: 0,
-          y: -32,
+          y: -18,
           ease: 'power1.inOut',
           immediateRender: false,
           scrollTrigger: {
             trigger: section,
-            start: 'bottom 58%',
-            end: 'bottom 12%',
+            start: 'bottom 24%',
+            end: 'bottom 2%',
             scrub: true,
           },
         }
@@ -307,7 +307,7 @@ export function AgentModel() {
     };
 
     const tick = (now: number) => {
-      if (!isInView || reducedMotionQuery.matches) {
+      if (!isInView || document.hidden || reducedMotionQuery.matches) {
         rafId = 0;
         return;
       }

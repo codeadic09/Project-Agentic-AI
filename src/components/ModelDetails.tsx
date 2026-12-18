@@ -35,13 +35,13 @@ export function ModelDetails() {
         { opacity: 1, y: 0 },
         {
           opacity: 0,
-          y: -26,
+          y: -16,
           ease: 'power1.inOut',
           immediateRender: false,
           scrollTrigger: {
             trigger: section,
-            start: 'bottom 52%',
-            end: 'bottom 12%',
+            start: 'bottom 24%',
+            end: 'bottom 2%',
             scrub: true,
           },
         }

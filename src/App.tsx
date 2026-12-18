@@ -37,13 +37,9 @@ export function App() {
       {/* Single fixed atmospheric backdrop & particles — zero section boundary seams */}
       <GlobalAtmosphere />
 
-      {/* Global film grade & subtle edge vignette */}
+      {/* Unified global film grade & edge vignette (single composited layer) */}
       <div
         className="fixed inset-0 pointer-events-none z-40 film-grade-overlay"
-        aria-hidden="true"
-      />
-      <div
-        className="fixed inset-0 pointer-events-none z-40 vignette-overlay"
         aria-hidden="true"
       />
 

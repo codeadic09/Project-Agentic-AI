@@ -48,13 +48,13 @@ export function TypedLine() {
             { opacity: 1, y: 0 },
             {
               opacity: 0,
-              y: -24,
+              y: -16,
               ease: 'power1.inOut',
               immediateRender: false,
               scrollTrigger: {
                 trigger: section,
-                start: 'bottom 50%',
-                end: 'bottom 14%',
+                start: 'bottom 24%',
+                end: 'bottom 2%',
                 scrub: true,
               },
             }

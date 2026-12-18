@@ -42,6 +42,10 @@
     margin: 0;
     padding: 0;
     background-color: var(--color-bg);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -106,40 +110,36 @@
     );
 }
 
-/* Global subtle page vignette */
-.vignette-overlay {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgb(var(--rgb-bg) / 0) 56%,
-    rgb(var(--rgb-shadow) / 0.68) 100%
-  );
-}
-
 /*
- * Film Grade Layer (8–12% strength):
- * - Slightly lifted blacks (soft teal-slate base lift so darks never crush)
- * - Faint warm ember tint in upper-right highlights
- * - Cool deep teal tint in lower-left shadows
+ * Unified Film Grade + Subtle Edge Vignette Overlay (8–12% strength):
+ * Combines warm upper-right highlight split-tone, cool lower-left shadow tint,
+ * lifted darks, and gentle edge vignette in ONE GPU-composited alpha layer
+ * (avoids full-framebuffer readback from mix-blend-mode: screen during scroll).
  */
 .film-grade-overlay {
   background:
     radial-gradient(
       ellipse 85% 70% at 76% 20%,
-      rgb(var(--rgb-accent) / 0.09) 0%,
+      rgb(var(--rgb-accent) / 0.075) 0%,
       rgb(var(--rgb-accent) / 0) 64%
     ),
     radial-gradient(
       ellipse 90% 78% at 22% 84%,
-      rgb(var(--rgb-secondary) / 0.11) 0%,
+      rgb(var(--rgb-secondary) / 0.095) 0%,
       rgb(var(--rgb-secondary) / 0) 68%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(var(--rgb-bg) / 0) 56%,
+      rgb(var(--rgb-shadow) / 0.66) 100%
     ),
     linear-gradient(
       165deg,
-      rgb(var(--rgb-accent) / 0.03) 0%,
-      rgb(var(--rgb-surface) / 0.08) 48%,
-      rgb(var(--rgb-secondary) / 0.05) 100%
+      rgb(var(--rgb-accent) / 0.02) 0%,
+      rgb(var(--rgb-surface) / 0.055) 48%,
+      rgb(var(--rgb-secondary) / 0.035) 100%
     );
-  mix-blend-mode: screen;
+  transform: translateZ(0);
 }
 
 /* Very subtle optical lens-bloom on highlighted hero words (<5% accent usage) */

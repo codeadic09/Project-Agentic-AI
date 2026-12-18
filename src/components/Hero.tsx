@@ -47,6 +47,7 @@ export function Hero() {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       let cleanupPointer: (() => void) | null = null;
+      let isHeroParallaxActive = true;
 
       const ctx = gsap.context(() => {
         const rootStyles = getComputedStyle(document.documentElement);
@@ -106,7 +107,7 @@ export function Hero() {
           });
 
           const onPointerMove = (e: PointerEvent) => {
-            if (window.scrollY > window.innerHeight * 0.6) return;
+            if (!isHeroParallaxActive) return;
             const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
             const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
             hx(nx * 10);
@@ -174,6 +175,9 @@ export function Hero() {
             pin: true,
             scrub: true,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              isHeroParallaxActive = self.progress < 0.18;
+            },
           },
         });
 

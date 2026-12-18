@@ -13,6 +13,46 @@ interface DustMote {
   swayFreq: number;
   baseAlpha: number;
   emberBias: number;
+  softBokeh: boolean;
+}
+
+const SPRITE_STEPS = 8;
+const SPRITE_SIZE = 36;
+
+/**
+ * Pre-renders 8 soft optical bokeh sprites spanning deep teal -> warm ember
+ * so the 60/120fps particle loop draws with `ctx.drawImage` and zero GC string allocations.
+ */
+function buildBokehSprites(
+  tealRgb: [number, number, number],
+  emberRgb: [number, number, number]
+): HTMLCanvasElement[] {
+  const sprites: HTMLCanvasElement[] = [];
+  const half = SPRITE_SIZE / 2;
+
+  for (let i = 0; i < SPRITE_STEPS; i += 1) {
+    const mix = i / (SPRITE_STEPS - 1);
+    const r = Math.round(tealRgb[0] + (emberRgb[0] - tealRgb[0]) * mix);
+    const g = Math.round(tealRgb[1] + (emberRgb[1] - tealRgb[1]) * mix);
+    const b = Math.round(tealRgb[2] + (emberRgb[2] - tealRgb[2]) * mix);
+
+    const c = document.createElement('canvas');
+    c.width = SPRITE_SIZE;
+    c.height = SPRITE_SIZE;
+    const sctx = c.getContext('2d');
+    if (sctx) {
+      const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+      grad.addColorStop(0.32, `rgba(${r}, ${g}, ${b}, 0.72)`);
+      grad.addColorStop(0.68, `rgba(${r}, ${g}, ${b}, 0.16)`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+    }
+    sprites.push(c);
+  }
+
+  return sprites;
 }
 
 export function GlobalAtmosphere() {
@@ -42,6 +82,7 @@ export function GlobalAtmosphere() {
 
     const tealRgb = parseTriplet('--rgb-secondary');
     const emberRgb = parseTriplet('--rgb-accent');
+    const sprites = buildBokehSprites(tealRgb, emberRgb);
 
     const reducedMotionQuery = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -71,14 +112,15 @@ export function GlobalAtmosphere() {
           x: Math.random() * w,
           y: Math.random() * h,
           z,
-          radius: 0.6 + z * 1.4,
-          vx: (0.035 + Math.random() * 0.08) * (0.45 + z * 0.7),
-          vy: -(0.05 + Math.random() * 0.12) * (0.45 + z * 0.75),
+          radius: 1.4 + z * 2.8,
+          vx: (0.035 + Math.random() * 0.075) * (0.45 + z * 0.7),
+          vy: -(0.045 + Math.random() * 0.11) * (0.45 + z * 0.75),
           phase: Math.random() * Math.PI * 2,
           swayAmp: 0.1 + z * 0.2,
           swayFreq: 0.00045 + Math.random() * 0.00055,
-          baseAlpha: 0.1 + z * 0.3,
+          baseAlpha: 0.14 + z * 0.34,
           emberBias: Math.random(),
+          softBokeh: z > 0.74 || z < 0.34,
         });
       }
 
@@ -88,7 +130,7 @@ export function GlobalAtmosphere() {
     const resize = () => {
       width = Math.max(1, window.innerWidth);
       height = Math.max(1, window.innerHeight);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -111,50 +153,39 @@ export function GlobalAtmosphere() {
           m.x += m.vx + Math.sin(timestamp * m.swayFreq + m.phase) * m.swayAmp;
           m.y += m.vy;
 
-          if (m.y < -12) {
-            m.y = height + 12;
+          if (m.y < -16) {
+            m.y = height + 16;
             m.x = Math.random() * width;
           }
-          if (m.x > width + 12) m.x = -12;
-          if (m.x < -12) m.x = width + 12;
+          if (m.x > width + 16) m.x = -16;
+          if (m.x < -16) m.x = width + 16;
         }
 
         const drawX = m.x + px * (m.z - 0.5) * 14;
         const drawY = m.y + py * (m.z - 0.5) * 10;
 
         const dist = Math.hypot(drawX - lightX, drawY - lightY);
-        const lightFalloff = Math.max(0.2, 1 - dist / maxLightDist);
+        const lightFalloff = Math.max(0.22, 1 - dist / maxLightDist);
         const twinkle =
           0.82 + 0.18 * Math.sin(timestamp * 0.0012 + m.phase * 1.7);
-        const alpha = Math.min(0.48, m.baseAlpha * lightFalloff * twinkle);
+        const alpha = Math.min(0.56, m.baseAlpha * lightFalloff * twinkle);
 
         const emberMix = Math.min(
-          0.86,
-          Math.max(0.08, lightFalloff * 0.56 + m.emberBias * 0.44 - 0.12)
+          0.9,
+          Math.max(0.06, lightFalloff * 0.56 + m.emberBias * 0.44 - 0.12)
         );
-        const r = Math.round(
-          tealRgb[0] + (emberRgb[0] - tealRgb[0]) * emberMix
+        const spriteIdx = Math.min(
+          SPRITE_STEPS - 1,
+          Math.max(0, Math.round(emberMix * (SPRITE_STEPS - 1)))
         );
-        const g = Math.round(
-          tealRgb[1] + (emberRgb[1] - tealRgb[1]) * emberMix
-        );
-        const b = Math.round(
-          tealRgb[2] + (emberRgb[2] - tealRgb[2]) * emberMix
-        );
-        const rgb = `${r}, ${g}, ${b}`;
+        const sprite = sprites[spriteIdx];
 
-        if (m.z > 0.74 || m.z < 0.34) {
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, m.radius * 2.3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.2).toFixed(3)})`;
-          ctx.fill();
-        }
-
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, m.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-        ctx.fill();
+        const size = m.softBokeh ? m.radius * 3.1 : m.radius * 2.1;
+        ctx.globalAlpha = m.softBokeh ? alpha * 0.78 : alpha;
+        ctx.drawImage(sprite, drawX - size * 0.5, drawY - size * 0.5, size, size);
       }
+
+      ctx.globalAlpha = 1;
     };
 
     const tick = (now: number) => {
@@ -217,8 +248,8 @@ export function GlobalAtmosphere() {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           wrap,
-          { opacity: 0, scale: 1.06 },
-          { opacity: 1, scale: 1, duration: 1.6, ease: 'power3.out' }
+          { opacity: 0, scale: 1.05 },
+          { opacity: 1, scale: 1, duration: 1.5, ease: 'power3.out' }
         );
 
         if (lightDriftRef.current) {
@@ -282,8 +313,10 @@ export function GlobalAtmosphere() {
       aria-hidden="true"
     >
       <div ref={lightParallaxRef} className="absolute -inset-10">
-        <div ref={lightDriftRef} className="relative h-full w-full">
-          <div className="absolute inset-0 atmospheric-haze" />
+        <div
+          ref={lightDriftRef}
+          className="relative h-full w-full atmospheric-haze"
+        >
           <div className="absolute inset-0 key-light" />
         </div>
       </div>

@@ -230,6 +230,7 @@ export function VideoDemo() {
   const displayTimeRef = useRef<number>(0);
 
   const [blobUrl, setBlobUrl] = useState<string>('');
+  const [loadFailed, setLoadFailed] = useState<boolean>(false);
   const [isEnded, setIsEnded] = useState<boolean>(false);
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const [isPopupPlaying, setIsPopupPlaying] = useState<boolean>(true);
@@ -242,24 +243,65 @@ export function VideoDemo() {
     progressBarRef.current.style.transform = `scaleX(${clamped.toFixed(4)})`;
   }, []);
 
-  // Resolve the single cached in-memory Blob URL once
+  // Defer heavy video fetch & 1920p frame extraction until after Hero entrance settles (or when approaching section)
   useEffect(() => {
-    if (!hasVideo || typeof window === 'undefined') return;
+    const section = sectionRef.current;
+    if (!hasVideo || !section || typeof window === 'undefined') return;
 
     let cancelled = false;
-    const session = getOrCreateVideoSession(DEMO_VIDEO_SRC);
-    sessionRef.current = session;
+    let started = false;
+    let idleTimerId = 0;
 
-    session.blobUrlPromise
-      .then((resolvedUrl) => {
-        if (cancelled) return;
-        setBlobUrl(resolvedUrl);
-        startBackgroundFrameExtraction(session, resolvedUrl);
-      })
-      .catch(() => { });
+    const begin = () => {
+      if (started || cancelled) return;
+      started = true;
+      const session = getOrCreateVideoSession(DEMO_VIDEO_SRC);
+      sessionRef.current = session;
+
+      session.blobUrlPromise
+        .then((resolvedUrl) => {
+          if (cancelled) return;
+          setBlobUrl(resolvedUrl);
+          startBackgroundFrameExtraction(session, resolvedUrl);
+        })
+        .catch(() => {
+          if (!cancelled) setLoadFailed(true);
+          if (window.__agyVideoSession === session) {
+            window.__agyVideoSession = undefined;
+          }
+        });
+    };
+
+    if (window.__agyVideoSession?.src === DEMO_VIDEO_SRC) {
+      begin();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          observer.disconnect();
+          begin();
+        }
+      },
+      { rootMargin: '2200px 0px 2200px 0px' }
+    );
+    observer.observe(section);
+
+    // Also warm up automatically after Hero intro animation finishes (1.5s)
+    idleTimerId = window.setTimeout(() => {
+      observer.disconnect();
+      begin();
+    }, 1500);
 
     return () => {
       cancelled = true;
+      observer.disconnect();
+      if (idleTimerId) {
+        window.clearTimeout(idleTimerId);
+      }
     };
   }, [hasVideo]);
 
@@ -292,13 +334,13 @@ export function VideoDemo() {
         { opacity: 1, y: 0 },
         {
           opacity: 0,
-          y: -26,
+          y: -18,
           ease: 'power1.inOut',
           immediateRender: false,
           scrollTrigger: {
             trigger: section,
-            start: 'bottom 45%',
-            end: 'bottom 8%',
+            start: 'bottom 22%',
+            end: 'bottom 2%',
             scrub: true,
           },
         }
@@ -308,34 +350,20 @@ export function VideoDemo() {
     return () => ctx.revert();
   }, [hasVideo]);
 
-  // Off-main-thread cached frame painter using createImageBitmap
+  // Off-main-thread cached frame painter using createImageBitmap + cached 2D context
   const createCanvasPainter = useCallback(
     (getCanvas: () => HTMLCanvasElement | null) => {
       let decoding = false;
       let drawnIdx = -1;
       let queuedIdx = -1;
+      let cachedCanvas: HTMLCanvasElement | null = null;
+      let cachedCtx: CanvasRenderingContext2D | null = null;
 
       const decodeAndDraw = (idx: number) => {
         const session = sessionRef.current;
         const entry = session?.frames[idx];
         const canvas = getCanvas();
         if (!session || !entry || !canvas) return;
-
-        if (canvas.width < 0) {
-          if (session.width > 0 && session.height > 0) {
-            canvas.width = session.width;
-            canvas.height = session.height;
-          } else if (
-            videoRef.current &&
-            videoRef.current.videoWidth > 0
-          ) {
-            const vw = videoRef.current.videoWidth;
-            const vh = videoRef.current.videoHeight;
-            const scale = Math.min(1, 1920 / vw);
-            canvas.width = Math.round(vw * scale);
-            canvas.height = Math.round(vh * scale);
-          }
-        }
 
         if (decoding) {
           queuedIdx = idx;
@@ -349,19 +377,22 @@ export function VideoDemo() {
           .then((bmp) => {
             const targetCanvas = getCanvas();
             if (targetCanvas) {
-              // Match canvas backing store to the frame's native size (default canvas is 300x150 and would be stretched/blurry)
               if (
                 targetCanvas.width !== bmp.width ||
                 targetCanvas.height !== bmp.height
               ) {
                 targetCanvas.width = bmp.width;
                 targetCanvas.height = bmp.height;
+                cachedCtx = null;
               }
-              const ctx = targetCanvas.getContext('2d', { alpha: false });
-              if (ctx) {
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-                ctx.drawImage(
+              if (cachedCanvas !== targetCanvas || !cachedCtx) {
+                cachedCanvas = targetCanvas;
+                cachedCtx = targetCanvas.getContext('2d', { alpha: false });
+              }
+              if (cachedCtx) {
+                cachedCtx.imageSmoothingEnabled = true;
+                cachedCtx.imageSmoothingQuality = 'high';
+                cachedCtx.drawImage(
                   bmp,
                   0,
                   0,
@@ -426,6 +457,14 @@ export function VideoDemo() {
     let scrubRaf = 0;
     let idleTimer: number | null = null;
     let isScrubbing = false;
+    let pendingSeekHandler: (() => void) | null = null;
+
+    const cancelPendingSeek = () => {
+      if (pendingSeekHandler) {
+        video.removeEventListener('seeked', pendingSeekHandler);
+        pendingSeekHandler = null;
+      }
+    };
 
     const setCanvasVisible = (visible: boolean) => {
       if (scrubCanvas) {
@@ -464,6 +503,7 @@ export function VideoDemo() {
       hasEndedRef.current = true;
       setIsEnded(true);
       video.playbackRate = 1;
+      cancelPendingSeek();
       stopProgressLoop();
       setProgressRatio(1);
     };
@@ -631,7 +671,10 @@ export function VideoDemo() {
         return;
       }
 
+      cancelPendingSeek();
+
       const revealNativeVideo = () => {
+        pendingSeekHandler = null;
         video.removeEventListener('seeked', revealNativeVideo);
         isScrubbing = false;
         setCanvasVisible(false);
@@ -645,6 +688,7 @@ export function VideoDemo() {
       };
 
       if (Math.abs(video.currentTime - finalTime) > 0.04) {
+        pendingSeekHandler = revealNativeVideo;
         video.addEventListener('seeked', revealNativeVideo, { once: true });
         try {
           video.currentTime = finalTime;
@@ -684,6 +728,7 @@ export function VideoDemo() {
 
       e.preventDefault();
       e.stopPropagation();
+      cancelPendingSeek();
 
       if (dy < 0 && hasEndedRef.current) {
         hasEndedRef.current = false;
@@ -722,6 +767,7 @@ export function VideoDemo() {
       video.removeEventListener('pause', onPause);
       video.removeEventListener('ended', onEnded);
       video.removeEventListener('loadedmetadata', onLoadedMetadata);
+      cancelPendingSeek();
       stopProgressLoop();
       painter.reset();
       if (scrubRaf) {
@@ -810,6 +856,14 @@ export function VideoDemo() {
     let isScrubbing = false;
     let popupTarget = 0;
     let popupDisplay = 0;
+    let pendingPopupSeek: (() => void) | null = null;
+
+    const cancelPopupSeek = () => {
+      if (pendingPopupSeek && popupVid) {
+        popupVid.removeEventListener('seeked', pendingPopupSeek);
+        pendingPopupSeek = null;
+      }
+    };
 
     if (popupVid) {
       popupVid.defaultMuted = true;
@@ -880,6 +934,7 @@ export function VideoDemo() {
       }
       e.preventDefault();
       e.stopPropagation();
+      cancelPopupSeek();
 
       const dur = popupVid.duration;
       const dy = normalizeWheelDeltaY(e);
@@ -898,8 +953,10 @@ export function VideoDemo() {
 
       if (idleTimer !== null) window.clearTimeout(idleTimer);
       idleTimer = window.setTimeout(() => {
+        cancelPopupSeek();
         const finalT = Math.min(dur, Math.max(0, popupTarget));
         const doneSeek = () => {
+          pendingPopupSeek = null;
           popupVid.removeEventListener('seeked', doneSeek);
           isScrubbing = false;
           if (popupCanvas) popupCanvas.style.opacity = '0';
@@ -907,6 +964,7 @@ export function VideoDemo() {
             void popupVid.play().catch(() => { });
           }
         };
+        pendingPopupSeek = doneSeek;
         popupVid.addEventListener('seeked', doneSeek, { once: true });
         try {
           popupVid.currentTime = finalT;
@@ -926,6 +984,7 @@ export function VideoDemo() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      cancelPopupSeek();
       popupBox?.removeEventListener('wheel', onPopupWheel);
       window.removeEventListener('keydown', onKeyDown);
       popupPainter.reset();
@@ -975,7 +1034,7 @@ export function VideoDemo() {
     popupVid.currentTime = ratio * popupVid.duration;
   };
 
-  if (!hasVideo) return null;
+  if (!hasVideo || loadFailed) return null;
 
   return (
     <>

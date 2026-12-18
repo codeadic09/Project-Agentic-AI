@@ -131,28 +131,30 @@ export function ImagePipeline() {
         }
       }
 
-      // Direct DOM updates for SVG bounding box strokes & badges (zero React re-renders for box tweening)
-      for (let i = 0; i < boxCount; i += 1) {
-        const start = drawWindowStart + i * perBoxSpan;
-        const draw = Math.min(
-          1,
-          Math.max(0, (clamped - start) / (perBoxSpan * 0.85))
-        );
+      // Direct DOM updates for SVG bounding box strokes & badges (skipped entirely when no image is mounted)
+      if (hasUploadedImage) {
+        for (let i = 0; i < boxCount; i += 1) {
+          const start = drawWindowStart + i * perBoxSpan;
+          const draw = Math.min(
+            1,
+            Math.max(0, (clamped - start) / (perBoxSpan * 0.85))
+          );
 
-        const rectEl = boxRectRefs.current[i];
-        if (rectEl) {
-          rectEl.style.opacity = draw > 0.01 ? '1' : '0';
-          rectEl.style.strokeDashoffset = String((1 - draw) * 100);
-          rectEl.style.fillOpacity = String(draw);
-        }
+          const rectEl = boxRectRefs.current[i];
+          if (rectEl) {
+            rectEl.style.opacity = draw > 0.01 ? '1' : '0';
+            rectEl.style.strokeDashoffset = String((1 - draw) * 100);
+            rectEl.style.fillOpacity = String(draw);
+          }
 
-        const badgeEl = boxBadgeRefs.current[i];
-        if (badgeEl) {
-          const show = draw >= 0.35;
-          badgeEl.style.opacity = show ? '1' : '0';
-          badgeEl.style.transform = show
-            ? 'translate3d(0, -100%, 0)'
-            : 'translate3d(-4px, -100%, 0)';
+          const badgeEl = boxBadgeRefs.current[i];
+          if (badgeEl) {
+            const show = draw >= 0.35;
+            badgeEl.style.opacity = show ? '1' : '0';
+            badgeEl.style.transform = show
+              ? 'translate3d(0, -100%, 0)'
+              : 'translate3d(-4px, -100%, 0)';
+          }
         }
       }
 
@@ -238,7 +240,7 @@ export function ImagePipeline() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [hasUploadedImage]);
 
   const typedJson = useMemo(
     () => PIPELINE_JSON_TEXT.slice(0, typedLength),
@@ -462,8 +464,8 @@ export function ImagePipeline() {
               </span>
             </div>
 
-            {/* Fixed-height code viewport: layout never grows or scrolls while typing; newest line stays anchored at the bottom */}
-            <div className="relative h-[260px] sm:h-[320px] lg:h-[clamp(180px,32vh,340px)] overflow-hidden">
+            {/* Fixed-height code viewport: isolated layout/paint while typing */}
+            <div className="relative h-[260px] sm:h-[320px] lg:h-[clamp(180px,32vh,340px)] overflow-hidden [contain:content]">
               <div className="absolute inset-x-0 bottom-0">
                 <pre className="font-mono text-[12px] sm:text-[12.5px] leading-[1.65] text-text-secondary m-0 whitespace-pre overflow-hidden">
                   <code>

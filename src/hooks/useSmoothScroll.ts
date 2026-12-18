@@ -4,7 +4,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.config({
+  ignoreMobileResize: true,
+  limitCallbacks: true,
+});
 
 export function useSmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -13,10 +16,33 @@ export function useSmoothScroll() {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let tickerCallback: ((time: number) => void) | null = null;
     let rafRefreshId = 0;
+    let resizeTimer: number | null = null;
+    let lastBodyHeight = 0;
+
     const onLoadRefresh = () => ScrollTrigger.refresh();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            const h = document.documentElement.scrollHeight;
+            if (Math.abs(h - lastBodyHeight) < 4) return;
+            lastBodyHeight = h;
+            if (resizeTimer !== null) {
+              window.clearTimeout(resizeTimer);
+            }
+            resizeTimer = window.setTimeout(() => {
+              ScrollTrigger.refresh();
+            }, 160);
+          })
+        : null;
 
     const teardown = () => {
       window.removeEventListener('load', onLoadRefresh);
+      resizeObserver?.disconnect();
+      if (resizeTimer !== null) {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = null;
+      }
       if (rafRefreshId) {
         window.cancelAnimationFrame(rafRefreshId);
         rafRefreshId = 0;
@@ -39,7 +65,8 @@ export function useSmoothScroll() {
       }
 
       const lenis = new Lenis({
-        lerp: 0.1,
+        lerp: 0.105,
+        wheelMultiplier: 0.95,
         smoothWheel: true,
         syncTouch: false,
         autoRaf: false,
@@ -48,9 +75,10 @@ export function useSmoothScroll() {
       lenisRef.current = lenis;
 
       lenis.on('scroll', ScrollTrigger.update);
-
-      // Refresh once all images/fonts finish loading so pin positions are exact
       window.addEventListener('load', onLoadRefresh, { once: true });
+
+      lastBodyHeight = document.documentElement.scrollHeight;
+      resizeObserver?.observe(document.body);
 
       tickerCallback = (time: number) => {
         lenis.raf(time * 1000);
@@ -75,7 +103,7 @@ export function useSmoothScroll() {
 
   const scrollTo = useCallback((target: string | number | HTMLElement) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.0 });
+      lenisRef.current.scrollTo(target, { duration: 1.05 });
       return;
     }
 
